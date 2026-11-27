@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pet the Twingo — Simulateur de caresse de Twingo</title>
+<meta name="description" content="Caressez une petite voiture toute ronde. Elle ronronne (au ralenti).">
+<meta property="og:title" content="Pet the Twingo">
+<meta property="og:description" content="Caressez une petite voiture toute ronde. Elle ronronne (au ralenti).">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M6 44c0-10 4-14 10-16 4-10 10-16 22-16s18 6 20 16c2 4 2 12 0 16z' fill='%23f2b705'/%3E%3Ccircle cx='18' cy='46' r='7' fill='%23222'/%3E%3Ccircle cx='48' cy='46' r='7' fill='%23222'/%3E%3C/svg%3E">
+<style>
+  :root{
+    --bg:#fbf4ea; --ink:#4a4036; --muted:#8a7d70; --line:#d9cbb8;
+    --wall-top:#f3ebdf; --wall-bot:#e7dccb; --floor:#cdbfae; --floor-line:#f7f1e6;
+    --win-sky:#bfe0f2; --glass:#9ccbe3; --btn:#efe5d7;
+  }
+  :root.night{
+    --bg:#141826; --ink:#e7e3da; --muted:#9aa0b4; --line:#323a55;
+    --wall-top:#1f2540; --wall-bot:#252c4a; --floor:#2b3150; --floor-line:#454d72;
+    --win-sky:#0d1330; --glass:#2d3e63; --btn:#262d48;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    transition:background .4s,color .4s}
+  main{max-width:1060px;margin:0 auto;padding:8px 10px 24px}
+  .stage{position:relative;border-radius:16px;overflow:hidden;
+    box-shadow:0 1px 0 var(--line);background:var(--wall-top);touch-action:none;
+    user-select:none;-webkit-user-select:none}
+  .stage:focus-visible{outline:3px solid #e0a100;outline-offset:3px}
+  svg#scene{display:block;width:100%;height:auto;cursor:none}
+  .corner{position:absolute;top:12px;right:12px;width:44px;height:44px;border-radius:50%;
+    border:0;background:rgba(255,255,255,.75);color:#333;display:grid;place-items:center;cursor:pointer;
+    box-shadow:0 1px 4px rgba(0,0,0,.15)}
+  :root.night .corner{background:rgba(30,36,60,.85);color:#ffe6a0}
+  .counter{position:absolute;top:14px;left:16px;font-size:13px;color:var(--muted);
+    background:rgba(255,255,255,.55);padding:4px 10px;border-radius:99px;pointer-events:none}
+  :root.night .counter{background:rgba(20,24,40,.6)}
+  .bar{display:flex;align-items:center;gap:10px;margin-top:10px;flex-wrap:wrap}
+  .swatches{display:flex;gap:8px;flex-wrap:wrap;flex:1}
+  .sw{width:44px;height:44px;border-radius:50%;border:3px solid transparent;cursor:pointer;
+    padding:0;position:relative;box-shadow:inset 0 -6px 10px rgba(0,0,0,.18),inset 0 6px 8px rgba(255,255,255,.35)}
+  .sw[aria-pressed="true"]{border-color:var(--ink);outline:2px solid var(--bg);outline-offset:-5px}
+  .sw[aria-pressed="true"]::after{content:"✓";position:absolute;right:-4px;bottom:-4px;width:18px;height:18px;
+    border-radius:50%;background:var(--ink);color:var(--bg);font-size:11px;display:grid;place-items:center}
+  .tools{display:flex;gap:6px;position:relative}
+  .tool{width:44px;height:44px;border:0;border-radius:10px;background:transparent;color:var(--ink);
+    cursor:pointer;display:grid;place-items:center}
+  .tool:hover,.tool[aria-pressed="true"],.tool[aria-expanded="true"]{background:var(--btn)}
+  .pop{position:absolute;right:0;bottom:52px;background:var(--bg);border:1px solid var(--line);
+    border-radius:12px;padding:12px 14px;width:240px;box-shadow:0 6px 20px rgba(0,0,0,.15);z-index:5}
+  .pop label{display:block;font-size:13px;margin-bottom:8px}
+  .pop input{width:100%}
+  .pop[hidden]{display:none}
+  nav{text-align:center;margin-top:12px;font-size:13px;color:var(--muted)}
+  nav a{color:var(--muted)}
+  .help{text-align:center;font-size:13px;color:var(--muted);margin:6px auto 0;max-width:720px;line-height:1.5}
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  @media (max-width:560px){
+    .sw{width:34px;height:34px}
+    .bar{flex-direction:column;align-items:stretch}
+    .tools{justify-content:center}
+    .pop{right:50%;transform:translateX(50%)}
+    .counter{font-size:11px;top:8px;left:10px}
+    .corner{width:38px;height:38px;top:8px;right:8px}
+  }
+  .stage:fullscreen{border-radius:0;display:flex;align-items:center;background:var(--wall-top)}
+</style>
+</head>
+<body>
+<main>
+  <section class="stage" id="stage" tabindex="0" aria-label="Caresser la Twingo" aria-describedby="help">
+    <div class="counter" id="counter">Caresses : 0</div>
+    <button class="corner" id="nightBtn" role="switch" aria-checked="false" aria-label="Mode nuit" title="Mode nuit">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+    </button>
+
+    <svg id="scene" viewBox="0 0 1000 620" role="img" aria-label="Une petite voiture ronde, vue de profil, garée dans un garage">
+      <defs>
+        <linearGradient id="wallG" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" style="stop-color:var(--wall-top)"/><stop offset="1" style="stop-color:var(--wall-bot)"/>
+        </linearGradient>
+        <linearGradient id="shade" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#fff" stop-opacity=".38"/>
+          <stop offset=".35" stop-color="#fff" stop-opacity=".05"/>
+          <stop offset=".7" stop-color="#000" stop-opacity="0"/>
+          <stop offset="1" stop-color="#000" stop-opacity=".28"/>
+        </linearGradient>
+        <linearGradient id="glassG" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" style="stop-color:var(--glass)"/><stop offset="1" stop-color="#2d4559"/>
+        </linearGradient>
+        <radialGradient id="beamG" cx="1" cy=".5" r="1">
+          <stop offset="0" stop-color="#fff6c8" stop-opacity=".75"/>
+          <stop offset="1" stop-color="#fff6c8" stop-opacity="0"/>
+        </radialGradient>
+        <radialGradient id="glowG">
+          <stop offset="0" stop-color="#fff9d6" stop-opacity=".9"/>
+          <stop offset="1" stop-color="#ffe27a" stop-opacity="0"/>
+        </radialGradient>
+        <radialGradient id="redGlow">
+          <stop offset="0" stop-color="#ff5a4a" stop-opacity=".8"/>
+          <stop offset="1" stop-color="#ff2a1a" stop-opacity="0"/>
+        </radialGradient>
+        <clipPath id="bodyClip" clipPathUnits="userSpaceOnUse"><path id="bodyClipPath"/></clipPath>
+      </defs>
+
+      <!-- Décor -->
+      <rect width="1000" height="620" fill="url(#wallG)"/>
+      <g id="window">
+        <rect x="90" y="40" width="230" height="150" rx="10" style="fill:var(--win-sky)" stroke="#fff" stroke-opacity=".7" stroke-width="10"/>
+        <line x1="205" y1="40" x2="205" y2="190" stroke="#fff" stroke-opacity=".7" stroke-width="8"/>
+        <circle id="moon" cx="270" cy="85" r="22" fill="#fff4c4" opacity="0"/>
+        <circle id="sun" cx="145" cy="90" r="20" fill="#fff6d0" opacity=".9"/>
+      </g>
+      <rect x="0" y="500" width="1000" height="120" style="fill:var(--floor)"/>
+      <rect x="0" y="497" width="1000" height="6" fill="#000" opacity=".06"/>
+      <path d="M60 600 L940 600" style="stroke:var(--floor-line)" stroke-width="10" stroke-dasharray="70 40" opacity=".8"/>
+
+      <path id="beam" d="M240 352 L-40 280 L-40 470 Z" fill="url(#beamG)" opacity="0"/>
+      <ellipse id="shadow" cx="520" cy="532" rx="370" ry="18" fill="#000" opacity=".22"/>
+
+      <!-- Roues (fixes) -->
+      <g id="wheels">
+        <g class="wheel" transform="translate(330 472)">
+          <circle r="58" fill="#23211f"/><circle r="52" fill="none" stroke="#3a3734" stroke-width="3"/>
+          <circle r="33" fill="#cfd2d4"/><circle r="33" fill="none" stroke="#9fa4a8" stroke-width="3"/>
+          <circle r="11" fill="#8e9499"/>
+          <circle cx="0" cy="-20" r="4" fill="#7a8085"/><circle cx="17" cy="10" r="4" fill="#7a8085"/><circle cx="-17" cy="10" r="4" fill="#7a8085"/>
+        </g>
+        <g class="wheel" transform="translate(700 472)">
+          <circle r="58" fill="#23211f"/><circle r="52" fill="none" stroke="#3a3734" stroke-width="3"/>
+          <circle r="33" fill="#cfd2d4"/><circle r="33" fill="none" stroke="#9fa4a8" stroke-width="3"/>
+          <circle r="11" fill="#8e9499"/>
+          <circle cx="0" cy="-20" r="4" fill="#7a8085"/><circle cx="17" cy="10" r="4" fill="#7a8085"/><circle cx="-17" cy="10" r="4" fill="#7a8085"/>
+        </g>
+      </g>
+
+      <!-- Caisse (bouge avec la suspension) -->
+      <g id="body">
+        <g id="antenna">
+          <path id="antennaRod" fill="none" stroke="#2b2b2b" stroke-width="4" stroke-linecap="round"/>
+          <circle id="antennaTip" r="7" fill="#2b2b2b"/>
+          <rect x="728" y="150" width="18" height="10" rx="4" fill="#2b2b2b"/>
+        </g>
+        <path id="bodyPath" class="paint"/>
+        <g clip-path="url(#bodyClip)">
+          <rect x="150" y="438" width="740" height="60" fill="#6d6a66"/>
+          <rect x="150" y="436" width="740" height="4" fill="#000" opacity=".15"/>
+          <path id="bodyShade" fill="url(#shade)"/>
+          <g id="trail" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round"></g>
+        </g>
+        <!-- vitres -->
+        <path d="M352 300 C378 242 412 198 472 184 C560 166 690 166 748 184 C788 198 810 240 820 300 Z" fill="url(#glassG)"/>
+        <path d="M372 296 C395 250 420 216 462 202 L500 202 L430 296 Z" fill="#fff" opacity=".16"/>
+        <rect class="paint" x="556" y="168" width="18" height="134"/>
+        <rect class="paint" x="712" y="174" width="16" height="128"/>
+        <path d="M420 300 C440 270 470 262 500 262 L520 262 L520 300 Z" fill="#1d2a36" opacity=".35"/>
+        <!-- portière -->
+        <path d="M382 302 L394 404 Q402 454 442 456 L602 456 L610 302" fill="none" stroke="#000" stroke-opacity=".28" stroke-width="3"/>
+        <rect x="574" y="318" width="30" height="9" rx="4.5" fill="#000" opacity=".35"/>
+        <!-- rétro -->
+        <ellipse class="paint" cx="352" cy="294" rx="20" ry="13" stroke="#000" stroke-opacity=".2" stroke-width="2"/>
+        <!-- feu arrière -->
+        <circle id="tailGlow" cx="844" cy="330" r="60" fill="url(#redGlow)" opacity="0"/>
+        <rect x="834" y="302" width="16" height="56" rx="7" fill="#d43b2d" stroke="#000" stroke-opacity=".2"/>
+        <rect x="834" y="345" width="16" height="13" rx="5" fill="#f3a23a"/>
+        <!-- clignotant avant -->
+        <rect x="192" y="372" width="18" height="10" rx="5" fill="#f3a23a"/>
+        <!-- sourire (prise d'air) -->
+        <path id="smile" d="M200 404 Q238 430 282 410" fill="none" stroke="#3b3632" stroke-width="7" stroke-linecap="round"/>
+        <!-- phare-œil -->
+        <circle id="eyeGlow" cx="266" cy="346" r="70" fill="url(#glowG)" opacity="0"/>
+        <g id="eye">
+          <ellipse id="eyeWhite" cx="266" cy="346" rx="31" ry="22" fill="#f8f6ee" stroke="#3b3632" stroke-width="4"/>
+          <circle id="pupil" cx="262" cy="347" r="9" fill="#2a2622"/>
+          <circle id="pupilShine" cx="259" cy="344" r="3" fill="#fff"/>
+        </g>
+        <path id="eyeHappy" d="M240 352 Q266 326 292 352" fill="none" stroke="#3b3632" stroke-width="7" stroke-linecap="round" opacity="0"/>
+        <ellipse id="blush" cx="300" cy="386" rx="16" ry="8" fill="#ff7a8a" opacity="0"/>
+        <path id="hitPath" fill="transparent"/>
+      </g>
+
+      <g id="puffs"></g>
+
+      <!-- Main -->
+      <g id="handG" opacity="0" pointer-events="none">
+        <path id="arm" fill="none" stroke="#a7b0b9" stroke-width="66" stroke-linecap="round"/>
+        <path id="armShade" fill="none" stroke="#000" stroke-opacity=".08" stroke-width="20" stroke-linecap="round"/>
+        <g id="hand">
+          <g fill="#f2cba8" stroke="#d8a47e" stroke-width="2.5">
+            <rect x="-30" y="-78" width="17" height="58" rx="8.5" transform="rotate(-8 -21 -50)"/>
+            <rect x="-11" y="-88" width="17" height="66" rx="8.5" transform="rotate(-3 -2 -55)"/>
+            <rect x="8"   y="-84" width="17" height="62" rx="8.5" transform="rotate(3 16 -53)"/>
+            <rect x="26"  y="-70" width="15" height="50" rx="7.5" transform="rotate(10 33 -45)"/>
+            <rect x="-56" y="-40" width="17" height="50" rx="8.5" transform="rotate(-38 -47 -12)"/>
+            <path d="M-34 -32 Q-36 22 -10 34 L30 34 Q44 10 42 -30 Z"/>
+          </g>
+          <path d="M-10 0 Q4 8 20 2" fill="none" stroke="#d8a47e" stroke-width="2" opacity=".6"/>
+        </g>
+      </g>
+    </svg>
+  </section>
+
+  <div class="bar">
+    <div class="swatches" id="swatches" role="group" aria-label="Choisir la couleur"></div>
+    <div class="tools">
+      <button class="tool" id="sizeBtn" aria-expanded="false" aria-controls="sizePop" aria-label="Régler la voiture" title="Réglages">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>
+      </button>
+      <div class="pop" id="sizePop" hidden>
+        <label>Hauteur de caisse <input type="range" id="ride" min="-18" max="18" value="0"></label>
+        <label>Rondeur <input type="range" id="chub" min="0" max="100" value="50"></label>
+      </div>
+      <button class="tool" id="soundBtn" role="switch" aria-checked="false" aria-label="Ronronnement du moteur" title="Son">
+        <svg id="soundIcon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z"/><path id="soundWaves" d="M16 9l5 6M21 9l-5 6"/></svg>
+      </button>
+      <button class="tool" id="fsBtn" aria-label="Plein écran" title="Plein écran">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <p class="help" id="help">Caressez le toit, le capot ou les flancs en glissant le doigt ou la souris (bouton enfoncé). Tirez sur l'antenne pour la faire vibrer. Touchez le phare pour un petit coup de klaxon.
+  Clavier : <kbd>Espace</kbd> caresse le toit, <kbd>A</kbd> fait vibrer l'antenne, <kbd>K</kbd> klaxonne.</p>
+  <nav>Twingo · <a href="https://pet-the-cat.pages.dev/" rel="noopener">inspiré de Pet the Cat</a> par <a href="https://x.com/zubububu" rel="noopener">@zubububu</a> · fan-projet non officiel, sans lien avec Renault</nav>
+  <div class="sr" role="status" aria-live="polite" id="status"></div>
+</main>
+
+<script>
+(() => {
+  "use strict";
+  const $ = id => document.getElementById(id);
+  const svg = $("scene"), stage = $("stage");
+  const body = $("body");
+
+  /* ---------- Forme de la caisse (paramétrée par la rondeur) ---------- */
+  function bodyD(c){ // c: 0..1
+    const r = (c - .5);              // -0.5 .. 0.5
+    const roof = 150 - r*22;         // toit plus bombé
+    const hood = 300 - r*8;
+    return [
+      `M205 470`,
+      `C${185-r*10} 470 ${176-r*14} 440 ${181-r*8} 410`,
+      `C${186-r*8} ${372-r*6} ${200-r*6} 345 ${236} ${331-r*6}`,
+      `C270 ${318-r*8} 300 ${hood+10} 332 ${hood}`,
+      `C${362-r*10} ${230-r*10} ${402-r*8} ${roof+28} 472 ${roof+10}`,
+      `C562 ${roof-12-r*10} 700 ${roof-12-r*10} 762 ${roof+10}`,
+      `C${818+r*10} ${roof+30} ${842+r*12} 230 ${851+r*8} 300`,
+      `C${861+r*10} 360 ${864+r*8} 420 852 450`,
+      `C846 468 832 472 816 472`,
+      `L772 472 A72 72 0 0 0 628 472 L402 472 A72 72 0 0 0 258 472 Z`
+    ].join(" ");
+  }
+  const bodyEls = ["bodyPath","bodyClipPath","bodyShade","hitPath"].map($);
+  function applyShape(c){ const d = bodyD(c); bodyEls.forEach(e => e.setAttribute("d", d)); }
+
+  /* ---------- Couleurs ---------- */
+  const COLORS = [
+    ["Jaune moutarde","#f2b705"],["Vert coriandre","#7fb53a"],["Rouge corail","#e0523f"],
+    ["Bleu outremer","#2f5fb3"],["Turquoise","#1fb3b0"],["Violet","#7b4fa8"],
+    ["Orange","#f07b1d"],["Rose bonbon","#f08bb3"],["Blanc banquise","#f1f1ec"],
+    ["Gris béton","#8d9298"],["Noir","#2a2a2c"]
+  ];
+  let paint = COLORS[0][1];
+  const swWrap = $("swatches");
+  COLORS.forEach(([name, col], i) => {
+    const b = document.createElement("button");
+    b.className = "sw"; b.style.background = col; b.title = name;
+    b.setAttribute("aria-label", name); b.setAttribute("aria-pressed", i === 0);
+    b.addEventListener("click", () => {
+      swWrap.querySelectorAll(".sw").forEach(s => s.setAttribute("aria-pressed","false"));
+      b.setAttribute("aria-pressed","true"); setPaint(col); say(name + " sélectionnée");
+    });
+    swWrap.appendChild(b);
+  });
+  function setPaint(c){ paint = c; document.querySelectorAll(".paint").forEach(e => e.setAttribute("fill", c)); }
+
+  /* ---------- État ---------- */
+  const S = {
+    happy:0, squish:0, squishV:0, tilt:0, tiltV:0, ride:0, chub:.5,
+    hand:{x:520,y:260,visible:false,down:false},
+    petting:false, strokeDist:0, count:0,
+    ant:{dx:0,dy:0,vx:0,vy:0,drag:false},
+    blink:0, nextBlink:2, honk:0, night:false, sound:false,
+    trail:[], puffs:[], t:0, auto:null, downAt:0, downPos:null
+  };
+  const ANT_BASE = {x:737,y:152}, ANT_TIP = {x:812,y:58};
+
+  /* ---------- Coordonnées ---------- */
+  const pt = svg.createSVGPoint();
+  function toSvg(e){
+    pt.x = e.clientX; pt.y = e.clientY;
+    const p = pt.matrixTransform(svg.getScreenCTM().inverse());
+    return {x:p.x, y:p.y};
+  }
+  function toBody(p){ // inverse de la transformation de caisse
+    const m = body.getCTM(), s = svg.getCTM();
+    const q = svg.createSVGPoint(); q.x = p.x; q.y = p.y;
+    return q.matrixTransform(s).matrixTransform(m.inverse());
+  }
+  const hit = $("hitPath");
+  function onBody(p){
+    const q = toBody(p);
+    try { return hit.isPointInFill(new DOMPoint(q.x, q.y)); }
+    catch(_) { return q.x > 185 && q.x < 860 && q.y > 150 && q.y < 470; }
+  }
+  function nearEye(p){ const q = toBody(p); return Math.hypot(q.x-266, q.y-346) < 38; }
+  function nearTip(p){
+    const q = toBody(p);
+    return Math.hypot(q.x-(ANT_TIP.x+S.ant.dx), q.y-(ANT_TIP.y+S.ant.dy)) < 40;
+  }
+
+  /* ---------- Pointeur ---------- */
+  stage.addEventListener("pointerdown", e => {
+    if (e.target.closest("button")) return;
+    const p = toSvg(e); audioInit();
+    S.hand.x = p.x; S.hand.y = p.y; S.hand.visible = true; S.hand.down = true;
+    S.downAt = performance.now(); S.downPos = p; S.strokeDist = 0;
+    stage.setPointerCapture(e.pointerId);
+    if (nearTip(p)) { S.ant.drag = true; return; }
+    S.petting = onBody(p);
+  });
+  stage.addEventListener("pointermove", e => {
+    const p = toSvg(e);
+    const dx = p.x - S.hand.x, dy = p.y - S.hand.y;
+    S.hand.x = p.x; S.hand.y = p.y; S.hand.visible = true;
+    if (S.ant.drag){
+      const q = toBody(p);
+      let ox = q.x - ANT_TIP.x, oy = q.y - ANT_TIP.y;
+      const L = Math.hypot(ox, oy), max = 120;
+      if (L > max){ ox *= max/L; oy *= max/L; }
+      S.ant.dx = ox; S.ant.dy = oy; S.ant.vx = S.ant.vy = 0;
+      return;
+    }
+    if (S.hand.down){
+      const was = S.petting;
+      S.petting = onBody(p);
+      if (S.petting){
+        const d = Math.hypot(dx, dy);
+        S.strokeDist += d;
+        stroke(p, d);
+      } else if (was) endStroke();
+    }
+  });
+  function up(e){
+    if (!S.hand.down) return;
+    S.hand.down = false;
+    if (S.ant.drag){ S.ant.drag = false; say("Boïoïoïng"); return; }
+    const quick = performance.now() - S.downAt < 300 && S.strokeDist < 12;
+    if (quick && S.downPos && nearEye(S.downPos)) honk();
+    endStroke();
+    if (e.pointerType !== "mouse") setTimeout(() => { if (!S.hand.down) S.hand.visible = false; }, 700);
+  }
+  stage.addEventListener("pointerup", up);
+  stage.addEventListener("pointercancel", up);
+  stage.addEventListener("pointerleave", e => { if (e.pointerType === "mouse" && !S.hand.down) S.hand.visible = false; });
+
+  function stroke(p, d){
+    S.happy = Math.min(1, S.happy + d * 0.0016);
+    const q = toBody(p);
+    S.trail.push({x:q.x, y:q.y, t:S.t});
+    if (Math.random() < d * 0.004 * (0.3 + S.happy)) spawnHeart(p.x, p.y - 40);
+  }
+  function endStroke(){
+    if (S.petting && S.strokeDist > 120){
+      S.count++; $("counter").textContent = "Caresses : " + S.count;
+      if (S.count % 10 === 0) say(S.count + " caresses ! La Twingo est aux anges.");
+    }
+    S.petting = false; S.strokeDist = 0;
+  }
+
+  /* ---------- Clavier ---------- */
+  stage.addEventListener("keydown", e => {
+    if (e.code === "Space"){ e.preventDefault(); autoPet(); }
+    else if (e.key === "a" || e.key === "A"){ flick(); }
+    else if (e.key === "k" || e.key === "K"){ honk(); }
+  });
+  function autoPet(){ audioInit(); S.auto = {t:0}; S.hand.visible = true; }
+  function flick(){ S.ant.vx = (Math.random()<.5?-1:1) * 900; S.ant.vy = -300; say("Boïoïoïng"); }
+
+  /* ---------- Effets ---------- */
+  const puffsG = $("puffs");
+  function spawnPuff(){
+    const m = body.getCTM(), s = svg.getCTM().inverse();
+    const q = svg.createSVGPoint(); q.x = 862; q.y = 462;
+    const p = q.matrixTransform(m).matrixTransform(s);
+    const el = document.createElementNS("http://www.w3.org/2000/svg","circle");
+    el.setAttribute("fill", S.night ? "#8d95b5" : "#ffffff");
+    puffsG.appendChild(el);
+    S.puffs.push({el, x:p.x, y:p.y, vx:60+Math.random()*50, vy:-20-Math.random()*25, r:6, life:0, max:1.4+Math.random()*.6, heart:false});
+  }
+  function spawnHeart(x, y){
+    const el = document.createElementNS("http://www.w3.org/2000/svg","path");
+    el.setAttribute("d","M0 6 C-10 -4 -18 4 -10 12 L0 20 L10 12 C18 4 10 -4 0 6 Z");
+    el.setAttribute("fill", "#ff6b81");
+    puffsG.appendChild(el);
+    S.puffs.push({el, x, y, vx:(Math.random()-.5)*40, vy:-70-Math.random()*40, r:1, life:0, max:1.2, heart:true});
+  }
+
+  /* ---------- Audio : ronron moteur + klaxon ---------- */
+  let AC = null, master = null;
+  function audioInit(){
+    if (AC || !S.sound) return;
+    const Ctx = window.AudioContext || window.webkitAudioContext; if (!Ctx) return;
+    AC = new Ctx();
+    master = AC.createGain(); master.gain.value = 0; master.connect(AC.destination);
+    const lp = AC.createBiquadFilter(); lp.type = "lowpass"; lp.frequency.value = 220; lp.Q.value = 2;
+    const am = AC.createGain(); am.gain.value = .6;
+    const o1 = AC.createOscillator(); o1.type = "sawtooth"; o1.frequency.value = 28;
+    const o2 = AC.createOscillator(); o2.type = "square"; o2.frequency.value = 56;
+    const g2 = AC.createGain(); g2.gain.value = .25;
+    const lfo = AC.createOscillator(); lfo.frequency.value = 7;
+    const lfoG = AC.createGain(); lfoG.gain.value = .4;
+    lfo.connect(lfoG); lfoG.connect(am.gain);
+    o1.connect(lp); o2.connect(g2); g2.connect(lp); lp.connect(am); am.connect(master);
+    [o1,o2,lfo].forEach(o => o.start());
+    S.osc = o1; S.osc2 = o2;
+  }
+  function honk(){
+    S.honk = .5; say("Pouet pouet !");
+    S.happy = Math.min(1, S.happy + .1);
+    if (!S.sound){ return; }
+    audioInit(); if (!AC) return;
+    const now = AC.currentTime;
+    [0, .22].forEach(off => {
+      const g = AC.createGain(); g.gain.setValueAtTime(0, now+off);
+      g.gain.linearRampToValueAtTime(.18, now+off+.02);
+      g.gain.setValueAtTime(.18, now+off+.15); g.gain.linearRampToValueAtTime(0, now+off+.19);
+      const f = AC.createBiquadFilter(); f.type = "lowpass"; f.frequency.value = 1800;
+      [415, 520].forEach(fr => { const o = AC.createOscillator(); o.type = "square"; o.frequency.value = fr; o.connect(f); o.start(now+off); o.stop(now+off+.2); });
+      f.connect(g); g.connect(AC.destination);
+    });
+  }
+
+  /* ---------- Contrôles ---------- */
+  const status = $("status");
+  function say(t){ status.textContent = t; }
+  $("nightBtn").addEventListener("click", () => {
+    S.night = !S.night;
+    document.documentElement.classList.toggle("night", S.night);
+    $("nightBtn").setAttribute("aria-checked", S.night);
+    say(S.night ? "Mode nuit : phares allumés" : "Mode jour");
+  });
+  $("soundBtn").addEventListener("click", () => {
+    S.sound = !S.sound;
+    $("soundBtn").setAttribute("aria-checked", S.sound);
+    $("soundWaves").setAttribute("d", S.sound ? "M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13" : "M16 9l5 6M21 9l-5 6");
+    if (S.sound){ audioInit(); if (AC && AC.state === "suspended") AC.resume(); }
+    else if (AC) master.gain.setTargetAtTime(0, AC.currentTime, .05);
+    say(S.sound ? "Ronronnement activé" : "Son coupé");
+  });
+  $("sizeBtn").addEventListener("click", () => {
+    const p = $("sizePop"), open = p.hidden;
+    p.hidden = !open; $("sizeBtn").setAttribute("aria-expanded", open);
+  });
+  document.addEventListener("click", e => {
+    if (!e.target.closest(".tools")){ $("sizePop").hidden = true; $("sizeBtn").setAttribute("aria-expanded","false"); }
+  });
+  $("ride").addEventListener("input", e => S.ride = -(+e.target.value));
+  $("chub").addEventListener("input", e => { S.chub = e.target.value/100; applyShape(S.chub); });
+  $("fsBtn").addEventListener("click", () => {
+    if (document.fullscreenElement) document.exitFullscreen();
+    else if (stage.requestFullscreen) stage.requestFullscreen().catch(()=>{});
+  });
+
+  /* ---------- Boucle ---------- */
+  const handG = $("handG"), hand = $("hand"), arm = $("arm"), armShade = $("armShade");
+  const trailG = $("trail");
+  let last = performance.now(), puffTimer = 0;
+
+  function frame(now){
+    const dt = Math.min(.05, (now - last)/1000); last = now; S.t += dt;
+
+    // Caresse automatique (clavier)
+    if (S.auto){
+      S.auto.t += dt; const k = S.auto.t / 1.1;
+      if (k >= 1){ S.auto = null; S.hand.down = false; endStroke(); }
+      else {
+        const x = 430 + k*320, y = 196 - Math.sin(k*Math.PI)*22 + (1-k)*14;
+        const d = Math.hypot(x - S.hand.x, y - S.hand.y);
+        S.hand.x = x; S.hand.y = y; S.hand.down = true; S.petting = true; S.strokeDist += d;
+        stroke({x, y}, d);
+      }
+    }
+
+    // Bonheur
+    S.happy = Math.max(0, S.happy - dt * (S.petting && S.hand.down ? 0.02 : 0.09));
+
+    // Suspension (ressort)
+    const pressing = S.hand.down && S.petting;
+    const tS = pressing ? 9 : 0;
+    const tT = pressing ? (S.hand.x - 520) / 340 * 2.2 : 0;
+    S.squishV += ((tS - S.squish) * 140 - S.squishV * 11) * dt; S.squish += S.squishV * dt;
+    S.tiltV += ((tT - S.tilt) * 120 - S.tiltV * 9) * dt; S.tilt += S.tiltV * dt;
+    const purr = S.happy;
+    const jitter = purr * 1.1 * Math.sin(S.t * 2 * Math.PI * 14) + purr * .5 * Math.sin(S.t * 2 * Math.PI * 23);
+    const breathe = Math.sin(S.t * 1.6) * .8;
+    body.setAttribute("transform", `translate(0 ${(S.ride + S.squish + jitter + breathe).toFixed(2)}) rotate(${S.tilt.toFixed(3)} 520 470)`);
+    $("shadow").setAttribute("rx", (370 + S.squish * 2).toFixed(1));
+    $("shadow").setAttribute("opacity", (.22 + S.squish*.006 - S.ride*.003).toFixed(3));
+
+    // Antenne
+    const A = S.ant;
+    if (!A.drag){
+      A.vx += (-A.dx * 160 - A.vx * 4) * dt; A.vy += (-A.dy * 160 - A.vy * 4) * dt;
+      A.dx += A.vx * dt; A.dy += A.vy * dt;
+    }
+    const tip = {x: ANT_TIP.x + A.dx, y: ANT_TIP.y + A.dy};
+    const cx = (ANT_BASE.x + ANT_TIP.x)/2 + A.dx*.35, cy = (ANT_BASE.y + ANT_TIP.y)/2 + A.dy*.35;
+    $("antennaRod").setAttribute("d", `M${ANT_BASE.x} ${ANT_BASE.y} Q${cx.toFixed(1)} ${cy.toFixed(1)} ${tip.x.toFixed(1)} ${tip.y.toFixed(1)}`);
+    $("antennaTip").setAttribute("cx", tip.x.toFixed(1)); $("antennaTip").setAttribute("cy", tip.y.toFixed(1));
+
+    // Œil : pupille qui suit la main, clignement, yeux plissés de bonheur
+    const hb = toBody(S.hand);
+    let px = hb.x - 266, py = hb.y - 346; const pl = Math.hypot(px, py) || 1;
+    const pm = Math.min(11, pl * .06); px = px/pl*pm; py = py/pl*pm*.7;
+    if (!S.hand.visible){ px = -4; py = 1; }
+    $("pupil").setAttribute("cx", (266+px).toFixed(1)); $("pupil").setAttribute("cy", (347+py).toFixed(1));
+    $("pupilShine").setAttribute("cx", (263+px).toFixed(1)); $("pupilShine").setAttribute("cy", (344+py).toFixed(1));
+    S.nextBlink -= dt;
+    if (S.nextBlink <= 0){ S.blink = .16; S.nextBlink = 2.5 + Math.random()*4; }
+    if (S.blink > 0) S.blink -= dt;
+    const happyEyes = S.happy > .45 || S.honk > 0;
+    const sy = S.blink > 0 ? .08 : 1;
+    $("eye").setAttribute("transform", `translate(0 ${346*(1-sy)}) scale(1 ${sy})`);
+    $("eye").setAttribute("opacity", happyEyes ? 0 : 1);
+    $("eyeHappy").setAttribute("opacity", happyEyes ? 1 : 0);
+    $("blush").setAttribute("opacity", (Math.max(0, S.happy - .3) * .9).toFixed(2));
+    const smileDepth = 430 + S.happy * 14;
+    $("smile").setAttribute("d", `M200 404 Q238 ${smileDepth.toFixed(1)} 282 410`);
+    if (S.honk > 0) S.honk -= dt;
+
+    // Nuit : phares
+    const glow = S.night ? .85 + Math.sin(S.t*3)*.05 : 0;
+    $("eyeGlow").setAttribute("opacity", glow);
+    $("tailGlow").setAttribute("opacity", S.night ? .8 : 0);
+    $("beam").setAttribute("opacity", S.night ? .9 : 0);
+    $("eyeWhite").setAttribute("fill", S.night ? "#fff7c9" : "#f8f6ee");
+    $("moon").setAttribute("opacity", S.night ? 1 : 0);
+    $("sun").setAttribute("opacity", S.night ? 0 : .9);
+    $("beam").setAttribute("transform", body.getAttribute("transform"));
+
+    // Traînée brillante sur la carrosserie
+    S.trail = S.trail.filter(p => S.t - p.t < .7);
+    trailG.innerHTML = "";
+    for (let i = 1; i < S.trail.length; i++){
+      const a = S.trail[i-1], b = S.trail[i], age = S.t - b.t;
+      const l = document.createElementNS("http://www.w3.org/2000/svg","line");
+      l.setAttribute("x1", a.x); l.setAttribute("y1", a.y); l.setAttribute("x2", b.x); l.setAttribute("y2", b.y);
+      l.setAttribute("stroke-width", 34); l.setAttribute("stroke-opacity", (.32 * (1 - age/.7)).toFixed(3));
+      trailG.appendChild(l);
+    }
+
+    // Pot d'échappement
+    puffTimer -= dt;
+    if (puffTimer <= 0){ spawnPuff(); puffTimer = 1.3 - S.happy * 1.05 + Math.random()*.3; }
+    S.puffs = S.puffs.filter(p => {
+      p.life += dt; p.x += p.vx*dt; p.y += p.vy*dt;
+      const k = p.life / p.max;
+      if (k >= 1){ p.el.remove(); return false; }
+      if (p.heart){
+        p.vy += 20*dt;
+        p.el.setAttribute("transform", `translate(${p.x.toFixed(1)} ${p.y.toFixed(1)}) scale(${(1+k*.4).toFixed(2)})`);
+        p.el.setAttribute("opacity", (1-k).toFixed(2));
+      } else {
+        p.vx *= (1 - dt*.8);
+        p.el.setAttribute("cx", p.x.toFixed(1)); p.el.setAttribute("cy", p.y.toFixed(1));
+        p.el.setAttribute("r", (p.r + k*22).toFixed(1));
+        p.el.setAttribute("opacity", (.55*(1-k)).toFixed(2));
+      }
+      return true;
+    });
+
+    // Main
+    handG.setAttribute("opacity", S.hand.visible ? 1 : 0);
+    const hx = S.hand.x, hy = S.hand.y + 40;
+    const press = S.hand.down ? .94 : 1;
+    hand.setAttribute("transform", `translate(${hx.toFixed(1)} ${hy.toFixed(1)}) rotate(-14) scale(${press})`);
+    const ax = hx + 160, ay = 720;
+    arm.setAttribute("d", `M${(hx+12).toFixed(1)} ${(hy+40).toFixed(1)} L${ax.toFixed(1)} ${ay}`);
+    armShade.setAttribute("d", `M${(hx+30).toFixed(1)} ${(hy+50).toFixed(1)} L${(ax+20).toFixed(1)} ${ay}`);
+
+    // Son
+    if (AC && master){
+      const target = S.sound ? (.05 + S.happy * .22) : 0;
+      master.gain.setTargetAtTime(target, AC.currentTime, .15);
+      S.osc.frequency.setTargetAtTime(28 + S.happy*6, AC.currentTime, .3);
+      S.osc2.frequency.setTargetAtTime(56 + S.happy*12, AC.currentTime, .3);
+    }
+
+    requestAnimationFrame(frame);
+  }
+
+  applyShape(.5); setPaint(paint);
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
