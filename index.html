@@ -116,75 +116,82 @@
       <rect x="0" y="497" width="1000" height="6" fill="#000" opacity=".06"/>
       <path d="M60 600 L940 600" style="stroke:var(--floor-line)" stroke-width="10" stroke-dasharray="70 40" opacity=".8"/>
 
-      <path id="beam" d="M206 384 L-40 320 L-40 500 Z" fill="url(#beamG)" opacity="0"/>
-      <ellipse id="shadow" cx="522" cy="532" rx="355" ry="18" fill="#000" opacity=".22"/>
+      <path id="beam" d="M196 388 L-40 320 L-40 500 Z" fill="url(#beamG)" opacity="0"/>
+      <ellipse id="shadow" cx="530" cy="532" rx="350" ry="18" fill="#000" opacity=".22"/>
 
       <!-- Roues (fixes) -->
       <g id="wheels">
-        <g class="wheel" transform="translate(277 476)">
-          <circle r="54" fill="#23211f"/><circle r="48" fill="none" stroke="#3a3734" stroke-width="3"/>
-          <circle r="30" fill="#cfd2d4"/><circle r="30" fill="none" stroke="#9fa4a8" stroke-width="3"/>
-          <circle r="10" fill="#8e9499"/>
-          <circle cx="0" cy="-18" r="3.5" fill="#7a8085"/><circle cx="15.6" cy="9" r="3.5" fill="#7a8085"/><circle cx="-15.6" cy="9" r="3.5" fill="#7a8085"/>
+        <g class="wheel" transform="translate(286 475)">
+          <circle r="57" fill="#232120"/><circle r="51" fill="none" stroke="#3a3734" stroke-width="3"/>
+          <circle r="38" fill="#e2e5e7"/>
+          <g fill="#6b7075"><path id="spoke" d="M-9 -33 L9 -33 L5 -13 L-5 -13 Z"/>
+            <use href="#spoke" transform="rotate(72)"/><use href="#spoke" transform="rotate(144)"/><use href="#spoke" transform="rotate(216)"/><use href="#spoke" transform="rotate(288)"/></g>
+          <circle r="38" fill="none" stroke="#a9aeb2" stroke-width="2.5"/>
+          <circle r="9" fill="#c4c8cb" stroke="#9aa0a5" stroke-width="2"/>
         </g>
-        <g class="wheel" transform="translate(745 476)">
-          <circle r="54" fill="#23211f"/><circle r="48" fill="none" stroke="#3a3734" stroke-width="3"/>
-          <circle r="30" fill="#cfd2d4"/><circle r="30" fill="none" stroke="#9fa4a8" stroke-width="3"/>
-          <circle r="10" fill="#8e9499"/>
-          <circle cx="0" cy="-18" r="3.5" fill="#7a8085"/><circle cx="15.6" cy="9" r="3.5" fill="#7a8085"/><circle cx="-15.6" cy="9" r="3.5" fill="#7a8085"/>
+        <g class="wheel" transform="translate(778 475)">
+          <circle r="57" fill="#232120"/><circle r="51" fill="none" stroke="#3a3734" stroke-width="3"/>
+          <circle r="38" fill="#e2e5e7"/>
+          <g fill="#6b7075"><use href="#spoke"/>
+            <use href="#spoke" transform="rotate(72)"/><use href="#spoke" transform="rotate(144)"/><use href="#spoke" transform="rotate(216)"/><use href="#spoke" transform="rotate(288)"/></g>
+          <circle r="38" fill="none" stroke="#a9aeb2" stroke-width="2.5"/>
+          <circle r="9" fill="#c4c8cb" stroke="#9aa0a5" stroke-width="2"/>
         </g>
       </g>
 
       <!-- Caisse (bouge avec la suspension) -->
       <g id="body">
-        <g id="antenna">
-          <path id="antennaRod" fill="none" stroke="#2b2b2b" stroke-width="3.5" stroke-linecap="round"/>
-          <circle id="antennaTip" r="6" fill="#2b2b2b"/>
-          <rect x="682" y="238" width="16" height="9" rx="4" fill="#2b2b2b"/>
-        </g>
         <path id="bodyPath" class="paint"/>
         <g clip-path="url(#bodyClip)">
           <path id="bodyShade" fill="url(#shade)"/>
-          <!-- boucliers et bas de caisse gris -->
-          <path d="M150 422 L214 424 Q228 440 222 500 L150 500 Z" fill="#76726d"/>
-          <path d="M816 420 L900 418 L900 500 L812 500 Q806 450 816 420 Z" fill="#76726d"/>
-          <rect x="150" y="462" width="760" height="40" fill="#76726d"/>
-          <rect x="150" y="460" width="760" height="3" fill="#000" opacity=".15"/>
+          <!-- boucliers noirs -->
+          <path d="M150 404 L236 407 Q244 425 236 446 L150 446 Z" fill="#2e2e2e"/>
+          <path d="M150 446 L230 446 L226 500 L150 500 Z" fill="#000" opacity=".08"/>
+          <path d="M814 396 L900 396 L900 434 L818 434 Q808 415 814 396 Z" fill="#2e2e2e"/>
           <g id="trail" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round"></g>
         </g>
-        <!-- grande vitre latérale -->
-        <path d="M338 353 C372 320 410 288 460 268 C528 256 650 254 702 261 C748 267 784 283 805 306 C815 320 819 334 821 347 Z" fill="url(#glassG)"/>
-        <path d="M362 346 C390 318 418 296 452 282 L492 282 L420 346 Z" fill="#fff" opacity=".18"/>
-        <rect class="paint" x="590" y="252" width="15" height="102"/>
-        <path d="M430 352 C445 330 470 318 505 318 L520 318 L520 352 Z" fill="#1d2a36" opacity=".3"/>
-        <!-- portière (3 portes, longue) -->
-        <path d="M342 357 Q352 420 358 462 L600 462 L606 357" fill="none" stroke="#000" stroke-opacity=".28" stroke-width="3"/>
-        <rect x="560" y="370" width="28" height="8" rx="4" fill="#000" opacity=".35"/>
-        <!-- trappe à carburant -->
-        <rect x="770" y="372" width="22" height="18" rx="4" fill="none" stroke="#000" stroke-opacity=".2" stroke-width="2"/>
-        <!-- rétroviseur -->
-        <path class="paint" d="M334 344 Q350 334 364 340 L364 360 Q346 362 334 356 Z" stroke="#000" stroke-opacity=".2" stroke-width="2"/>
-        <!-- feu arrière vertical -->
-        <circle id="tailGlow" cx="858" cy="370" r="60" fill="url(#redGlow)" opacity="0"/>
-        <path d="M846 318 Q856 336 860 360 L861 404 L849 404 L848 360 Q845 338 838 320 Z" fill="#d43b2d" stroke="#000" stroke-opacity=".2"/>
-        <rect x="849" y="392" width="12" height="12" rx="3" fill="#f3a23a"/>
-        <!-- clignotant avant -->
-        <rect x="181" y="404" width="9" height="12" rx="4" fill="#f3a23a"/>
-        <!-- sourire (prise d'air du bouclier) -->
-        <path id="smile" d="M184 432 Q196 444 212 438" fill="none" stroke="#2f2b28" stroke-width="5" stroke-linecap="round"/>
-        <!-- phare « œil de grenouille » posé sur le capot -->
-        <circle id="eyeGlow" cx="224" cy="384" r="62" fill="url(#glowG)" opacity="0"/>
-        <ellipse class="paint" cx="226" cy="388" rx="31" ry="24"/>
-        <ellipse cx="226" cy="388" rx="31" ry="24" fill="url(#shade)"/>
-        <g id="eye">
-          <ellipse id="eyeWhite" cx="224" cy="384" rx="22" ry="17" fill="#f8f6ee" stroke="#3b3632" stroke-width="3.5"/>
-          <circle id="pupil" cx="221" cy="385" r="7" fill="#2a2622"/>
-          <circle id="pupilShine" cx="219" cy="382" r="2.4" fill="#fff"/>
+        <!-- baguette de protection latérale -->
+        <path d="M398 425 Q398 419 404 419 L680 416 Q686 416 686 421 Q686 426 680 426 L404 429 Q398 429 398 425 Z" fill="#2e2e2e"/>
+        <!-- vitres avec joints noirs -->
+        <g stroke="#262626" stroke-width="5" stroke-linejoin="round">
+          <path d="M382 356 C408 318 434 282 467 264 L598 260 Q606 261 606 269 L606 350 Z" fill="url(#glassG)"/>
+          <path d="M632 261 L768 263 C790 267 802 292 804 314 L802 336 Q762 344 632 350 Z" fill="url(#glassG)"/>
         </g>
-        <path id="eyeHappy" d="M205 389 Q224 369 243 389" fill="none" stroke="#3b3632" stroke-width="6" stroke-linecap="round" opacity="0"/>
-        <ellipse id="blush" cx="258" cy="414" rx="13" ry="6" fill="#ff7a8a" opacity="0"/>
+        <path d="M398 350 C418 320 438 296 462 282 L500 280 L430 350 Z" fill="#fff" opacity=".18"/>
+        <path d="M470 350 C482 326 500 316 530 314 L548 314 L548 350 Z" fill="#1d2a36" opacity=".3"/>
+        <path d="M265 248 L780 240" stroke="#262626" stroke-width="0"/>
+        <!-- portière -->
+        <path d="M364 360 L366 440 Q368 472 392 474 L624 474 L624 352" fill="none" stroke="#000" stroke-opacity=".3" stroke-width="3"/>
+        <rect x="604" y="368" width="20" height="7" rx="3.5" fill="#000" opacity=".4"/>
+        <!-- rétroviseur -->
+        <path class="paint" d="M346 330 Q362 323 374 332 L374 350 Q358 353 346 346 Z" stroke="#000" stroke-opacity=".25" stroke-width="2"/>
+        <!-- antenne au pied du pare-brise -->
+        <g id="antenna">
+          <path id="antennaRod" fill="none" stroke="#2b2b2b" stroke-width="3" stroke-linecap="round"/>
+          <circle id="antennaTip" r="5" fill="#2b2b2b"/>
+          <rect x="356" y="324" width="14" height="9" rx="4" fill="#2b2b2b"/>
+        </g>
+        <!-- feu arrière -->
+        <circle id="tailGlow" cx="846" cy="380" r="60" fill="url(#redGlow)" opacity="0"/>
+        <path d="M842 342 Q855 354 860 378 L861 400 L847 400 Q843 374 842 342 Z" fill="#d43b2d" stroke="#000" stroke-opacity=".2"/>
+        <!-- clignotant latéral -->
+        <ellipse cx="262" cy="398" rx="6" ry="3.5" fill="#d9d9d9" stroke="#999"/>
+        <!-- sourire (prise d'air du bouclier) -->
+        <path id="smile" d="M184 425 Q198 436 214 430" fill="none" stroke="#bdbdbd" stroke-width="4" stroke-linecap="round"/>
+        <!-- phare « œil » sur le capot -->
+        <circle id="eyeGlow" cx="212" cy="388" r="60" fill="url(#glowG)" opacity="0"/>
+        <ellipse class="paint" cx="214" cy="390" rx="27" ry="21"/>
+        <ellipse cx="214" cy="390" rx="27" ry="21" fill="url(#shade)"/>
+        <g id="eye">
+          <ellipse id="eyeWhite" cx="212" cy="388" rx="19" ry="15" fill="#f8f6ee" stroke="#3b3632" stroke-width="3.5"/>
+          <circle id="pupil" cx="209" cy="389" r="6" fill="#2a2622"/>
+          <circle id="pupilShine" cx="207" cy="386" r="2.2" fill="#fff"/>
+        </g>
+        <path id="eyeHappy" d="M195 392 Q212 374 229 392" fill="none" stroke="#3b3632" stroke-width="5.5" stroke-linecap="round" opacity="0"/>
+        <ellipse id="blush" cx="240" cy="408" rx="11" ry="5" fill="#ff7a8a" opacity="0"/>
         <path id="hitPath" fill="transparent"/>
       </g>
+
       <g id="puffs"></g>
 
       <!-- Main -->
@@ -239,22 +246,22 @@
   const body = $("body");
 
   /* ---------- Forme de la caisse (paramétrée par la rondeur) ---------- */
-  function bodyD(c){ // c: 0..1
-    const r = (c - .5);              // -0.5 .. 0.5 : toit et flancs plus bombés
+  function bodyD(c){ // c: 0..1 — profil relevé sur une Twingo 1 (3,43 m × 1,42 m)
+    const r = (c - .5);
     const roof = 240 - r*16;
     return [
-      `M196 478`,
-      `C184 478 ${180-r*6} 466 ${180-r*6} 452`,
-      `L${181-r*6} 420`,
-      `C${182-r*6} 404 190 ${394-r*4} 204 ${390-r*4}`,
-      `C240 ${380-r*6} 285 ${368-r*8} 318 ${350-r*8}`,
-      `C${360-r*6} ${316-r*10} ${405-r*6} ${roof+34} 455 ${roof+14}`,
-      `C520 ${roof} 650 ${roof-2} 705 ${roof+6}`,
-      `C${760+r*8} ${roof+14} ${795+r*10} ${roof+30} ${822+r*8} 300`,
-      `C${846+r*8} 328 ${858+r*6} 360 ${862+r*4} 400`,
-      `L864 452`,
-      `C864 468 858 478 846 478`,
-      `L809 478 A64 64 0 0 0 681 478 L341 478 A64 64 0 0 0 213 478 Z`
+      `M190 490`,
+      `C182 488 ${179-r*6} 470 ${179-r*6} 455`,
+      `L${180-r*6} 418`,
+      `C${181-r*6} 400 188 ${388-r*4} 204 ${383-r*4}`,
+      `C245 ${372-r*6} 285 ${356-r*8} 312 ${336-r*8}`,
+      `C${360-r*6} ${300-r*10} ${410-r*6} ${roof+30} 465 ${roof+14}`,
+      `C540 ${roof} 690 ${roof-2} 778 ${roof+6}`,
+      `C${805+r*6} ${roof+10} ${822+r*8} ${roof+22} ${832+r*6} 282`,
+      `C${848+r*6} 312 ${856+r*6} 340 ${860+r*4} 370`,
+      `L864 440`,
+      `C864 470 860 488 846 490`,
+      `L842.3 490 A66 66 0 1 0 713.7 490 L350.3 490 A66 66 0 1 0 221.7 490 Z`
     ].join(" ");
   }
   const bodyEls = ["bodyPath","bodyClipPath","bodyShade","hitPath"].map($);
@@ -262,7 +269,7 @@
 
   /* ---------- Couleurs ---------- */
   const COLORS = [
-    ["Jaune moutarde","#f2b705"],["Vert coriandre","#7fb53a"],["Rouge corail","#e0523f"],
+    ["Vert anis","#c3cf5e"],["Jaune moutarde","#f2b705"],["Vert coriandre","#7fb53a"],["Rouge corail","#e0523f"],
     ["Bleu outremer","#2f5fb3"],["Turquoise","#1fb3b0"],["Violet","#7b4fa8"],
     ["Orange","#f07b1d"],["Rose bonbon","#f08bb3"],["Blanc banquise","#f1f1ec"],
     ["Gris béton","#8d9298"],["Noir","#2a2a2c"]
@@ -290,7 +297,7 @@
     blink:0, nextBlink:2, honk:0, night:false, sound:false,
     trail:[], puffs:[], t:0, auto:null, downAt:0, downPos:null
   };
-  const ANT_BASE = {x:690,y:240}, ANT_TIP = {x:752,y:150};
+  const ANT_BASE = {x:363,y:326}, ANT_TIP = {x:440,y:150};
 
   /* ---------- Coordonnées ---------- */
   const pt = svg.createSVGPoint();
@@ -308,9 +315,9 @@
   function onBody(p){
     const q = toBody(p);
     try { return hit.isPointInFill(new DOMPoint(q.x, q.y)); }
-    catch(_) { return q.x > 182 && q.x < 862 && q.y > 240 && q.y < 478; }
+    catch(_) { return q.x > 182 && q.x < 862 && q.y > 240 && q.y < 490; }
   }
-  function nearEye(p){ const q = toBody(p); return Math.hypot(q.x-224, q.y-385) < 32; }
+  function nearEye(p){ const q = toBody(p); return Math.hypot(q.x-212, q.y-388) < 30; }
   function nearTip(p){
     const q = toBody(p);
     return Math.hypot(q.x-(ANT_TIP.x+S.ant.dx), q.y-(ANT_TIP.y+S.ant.dy)) < 40;
@@ -388,7 +395,7 @@
   const puffsG = $("puffs");
   function spawnPuff(){
     const m = body.getCTM(), s = svg.getCTM().inverse();
-    const q = svg.createSVGPoint(); q.x = 856; q.y = 484;
+    const q = svg.createSVGPoint(); q.x = 852; q.y = 492;
     const p = q.matrixTransform(m).matrixTransform(s);
     const el = document.createElementNS("http://www.w3.org/2000/svg","circle");
     el.setAttribute("fill", S.night ? "#8d95b5" : "#ffffff");
@@ -482,7 +489,7 @@
       S.auto.t += dt; const k = S.auto.t / 1.1;
       if (k >= 1){ S.auto = null; S.hand.down = false; endStroke(); }
       else {
-        const x = 470 + k*260, y = 262 - Math.sin(k*Math.PI)*12 + (1-k)*10;
+        const x = 490 + k*270, y = 262 - Math.sin(k*Math.PI)*10 + (1-k)*8;
         const d = Math.hypot(x - S.hand.x, y - S.hand.y);
         S.hand.x = x; S.hand.y = y; S.hand.down = true; S.petting = true; S.strokeDist += d;
         stroke({x, y}, d);
@@ -501,8 +508,8 @@
     const purr = S.happy;
     const jitter = purr * 1.1 * Math.sin(S.t * 2 * Math.PI * 14) + purr * .5 * Math.sin(S.t * 2 * Math.PI * 23);
     const breathe = Math.sin(S.t * 1.6) * .8;
-    body.setAttribute("transform", `translate(0 ${(S.ride + S.squish + jitter + breathe).toFixed(2)}) rotate(${S.tilt.toFixed(3)} 520 478)`);
-    $("shadow").setAttribute("rx", (355 + S.squish * 2).toFixed(1));
+    body.setAttribute("transform", `translate(0 ${(S.ride + S.squish + jitter + breathe).toFixed(2)}) rotate(${S.tilt.toFixed(3)} 530 490)`);
+    $("shadow").setAttribute("rx", (350 + S.squish * 2).toFixed(1));
     $("shadow").setAttribute("opacity", (.22 + S.squish*.006 - S.ride*.003).toFixed(3));
 
     // Antenne
@@ -518,22 +525,22 @@
 
     // Œil : pupille qui suit la main, clignement, yeux plissés de bonheur
     const hb = toBody(S.hand);
-    let px = hb.x - 224, py = hb.y - 385; const pl = Math.hypot(px, py) || 1;
-    const pm = Math.min(8, pl * .05); px = px/pl*pm; py = py/pl*pm*.7;
+    let px = hb.x - 212, py = hb.y - 388; const pl = Math.hypot(px, py) || 1;
+    const pm = Math.min(7, pl * .05); px = px/pl*pm; py = py/pl*pm*.7;
     if (!S.hand.visible){ px = -4; py = 1; }
-    $("pupil").setAttribute("cx", (224+px).toFixed(1)); $("pupil").setAttribute("cy", (385+py).toFixed(1));
-    $("pupilShine").setAttribute("cx", (222+px).toFixed(1)); $("pupilShine").setAttribute("cy", (382+py).toFixed(1));
+    $("pupil").setAttribute("cx", (212+px).toFixed(1)); $("pupil").setAttribute("cy", (389+py).toFixed(1));
+    $("pupilShine").setAttribute("cx", (210+px).toFixed(1)); $("pupilShine").setAttribute("cy", (386+py).toFixed(1));
     S.nextBlink -= dt;
     if (S.nextBlink <= 0){ S.blink = .16; S.nextBlink = 2.5 + Math.random()*4; }
     if (S.blink > 0) S.blink -= dt;
     const happyEyes = S.happy > .45 || S.honk > 0;
     const sy = S.blink > 0 ? .08 : 1;
-    $("eye").setAttribute("transform", `translate(0 ${384*(1-sy)}) scale(1 ${sy})`);
+    $("eye").setAttribute("transform", `translate(0 ${388*(1-sy)}) scale(1 ${sy})`);
     $("eye").setAttribute("opacity", happyEyes ? 0 : 1);
     $("eyeHappy").setAttribute("opacity", happyEyes ? 1 : 0);
     $("blush").setAttribute("opacity", (Math.max(0, S.happy - .3) * .9).toFixed(2));
-    const smileDepth = 444 + S.happy * 6;
-    $("smile").setAttribute("d", `M184 432 Q196 ${smileDepth.toFixed(1)} 212 438`);
+    const smileDepth = 436 + S.happy * 6;
+    $("smile").setAttribute("d", `M184 425 Q198 ${smileDepth.toFixed(1)} 214 430`);
     if (S.honk > 0) S.honk -= dt;
 
     // Nuit : phares
