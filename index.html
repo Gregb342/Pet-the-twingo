@@ -7,35 +7,53 @@
 <meta name="description" content="Caressez une petite voiture toute ronde. Elle ronronne (au ralenti).">
 <meta property="og:title" content="Pet the Twingo">
 <meta property="og:description" content="Caressez une petite voiture toute ronde. Elle ronronne (au ralenti).">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M6 44c0-10 4-14 10-16 4-10 10-16 22-16s18 6 20 16c2 4 2 12 0 16z' fill='%23f2b705'/%3E%3Ccircle cx='18' cy='46' r='7' fill='%23222'/%3E%3Ccircle cx='48' cy='46' r='7' fill='%23222'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M6 44c0-10 4-14 10-16 4-10 10-16 22-16s18 6 20 16c2 4 2 12 0 16z' fill='%23c3cf5e'/%3E%3Ccircle cx='18' cy='46' r='7' fill='%23222'/%3E%3Ccircle cx='48' cy='46' r='7' fill='%23222'/%3E%3C/svg%3E">
 <style>
   :root{
-    --bg:#fbf4ea; --ink:#4a4036; --muted:#8a7d70; --line:#d9cbb8;
-    --wall-top:#f3ebdf; --wall-bot:#e7dccb; --floor:#cdbfae; --floor-line:#f7f1e6;
-    --win-sky:#bfe0f2; --glass:#9ccbe3; --btn:#efe5d7;
+    --bg:#f3f1ec; --ink:#3f3d3a; --muted:#85817a; --line:#d6d2ca; --btn:#e6e2da;
+    --sky1:#a7adb4; --sky2:#d2d4d4; --cloud:#c4c7ca; --far:#9aa0a6; --far2:#8b9197; --win:#7d838a;
+    --walk:#a6a6a1; --curb:#c2c2bd; --road:#6c6d6e; --crack:#4c4d4e; --weed:#6f7348;
+    --soil:#86765f; --soil2:#6f604c; --hill:#979883; --wood:#5b4e42; --verge:#8f8a63;
+    --line-paint:#d9d8d0; --pole:#5d6166; --wire:#454a50; --rain:#ffffff;
   }
+  :root[data-decor="campagne"]{ --sky1:#aca796; --sky2:#d6d0bf; --cloud:#c3bfb2; --road:#727068; }
   :root.night{
-    --bg:#141826; --ink:#e7e3da; --muted:#9aa0b4; --line:#323a55;
-    --wall-top:#1f2540; --wall-bot:#252c4a; --floor:#2b3150; --floor-line:#454d72;
-    --win-sky:#0d1330; --glass:#2d3e63; --btn:#262d48;
+    --bg:#121520; --ink:#e4e1da; --muted:#959aab; --line:#2e3448; --btn:#252b3f;
+    --sky1:#090b12; --sky2:#1e2333; --cloud:#272c3b; --far:#232838; --far2:#1d2130; --win:#181b27;
+    --walk:#30333f; --curb:#3a3e4b; --road:#20232d; --crack:#15171e; --weed:#2a2d25;
+    --soil:#2b2723; --soil2:#211e1b; --hill:#22262f; --wood:#19181b; --verge:#272820;
+    --line-paint:#4a4d58; --pole:#2b2e36; --wire:#3a3e48; --rain:#9fb0d8;
   }
   *{box-sizing:border-box}
   html,body{margin:0;background:var(--bg);color:var(--ink);
-    font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
-    transition:background .4s,color .4s}
+    font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;transition:background .4s,color .4s}
   main{max-width:1060px;margin:0 auto;padding:8px 10px 24px}
-  .stage{position:relative;border-radius:16px;overflow:hidden;
-    box-shadow:0 1px 0 var(--line);background:var(--wall-top);touch-action:none;
-    user-select:none;-webkit-user-select:none}
-  .stage:focus-visible{outline:3px solid #e0a100;outline-offset:3px}
-  svg#scene{display:block;width:100%;height:auto;cursor:none}
-  .corner{position:absolute;top:12px;right:12px;width:44px;height:44px;border-radius:50%;
+  .stage{position:relative;border-radius:16px;overflow:hidden;background:var(--sky2);
+    touch-action:none;user-select:none;-webkit-user-select:none}
+  .stage:focus-visible{outline:3px solid #c3cf5e;outline-offset:3px}
+  .layers{position:relative;width:100%;aspect-ratio:1000/620;margin:0 auto}
+  .layers > *{position:absolute;inset:0;width:100%;height:100%;display:block}
+  #fx{cursor:none}
+  .sky1{stop-color:var(--sky1)} .sky2{stop-color:var(--sky2)}
+  .cloud{fill:var(--cloud)} .far{fill:var(--far)} .far2{fill:var(--far2)} .win{fill:var(--win)}
+  :root.night .win.lit{fill:#f0c96a}
+  .walk{fill:var(--walk)} .curb{fill:var(--curb)} .road{fill:var(--road)}
+  .crack{fill:none;stroke:var(--crack);stroke-width:2;stroke-linecap:round}
+  .weed{fill:none;stroke:var(--weed);stroke-width:2.5;stroke-linecap:round}
+  .soil{fill:var(--soil)} .furrow{stroke:var(--soil2);stroke-width:3;fill:none}
+  .hill{fill:var(--hill)} .wood{fill:var(--wood)} .woodS{stroke:var(--wood);fill:none;stroke-linecap:round}
+  .verge{fill:var(--verge)} .lpaint{stroke:var(--line-paint)}
+  .pole{fill:var(--pole)} .poleS{stroke:var(--pole);fill:none} .wire{stroke:var(--wire);fill:none;stroke-width:1.6}
+  .rain{stroke:var(--rain)}
+  .night-only{opacity:0;transition:opacity .4s} :root.night .night-only{opacity:1}
+  .day-only{transition:opacity .4s} :root.night .day-only{opacity:0}
+  .corner{position:absolute;top:12px;right:12px;width:44px;height:44px;border-radius:50%;z-index:3;
     border:0;background:rgba(255,255,255,.75);color:#333;display:grid;place-items:center;cursor:pointer;
     box-shadow:0 1px 4px rgba(0,0,0,.15)}
   :root.night .corner{background:rgba(30,36,60,.85);color:#ffe6a0}
-  .counter{position:absolute;top:14px;left:16px;font-size:13px;color:var(--muted);
-    background:rgba(255,255,255,.55);padding:4px 10px;border-radius:99px;pointer-events:none}
-  :root.night .counter{background:rgba(20,24,40,.6)}
+  .counter{position:absolute;top:14px;left:16px;font-size:13px;color:#3f3d3a;z-index:3;
+    background:rgba(255,255,255,.6);padding:4px 10px;border-radius:99px;pointer-events:none}
+  :root.night .counter{background:rgba(20,24,40,.6);color:#cfd3e0}
   .bar{display:flex;align-items:center;gap:10px;margin-top:10px;flex-wrap:wrap}
   .swatches{display:flex;gap:8px;flex-wrap:wrap;flex:1}
   .sw{width:44px;height:44px;border-radius:50%;border:3px solid transparent;cursor:pointer;
@@ -46,12 +64,12 @@
   .tools{display:flex;gap:6px;position:relative}
   .tool{width:44px;height:44px;border:0;border-radius:10px;background:transparent;color:var(--ink);
     cursor:pointer;display:grid;place-items:center}
-  .tool:hover,.tool[aria-pressed="true"],.tool[aria-expanded="true"]{background:var(--btn)}
+  .tool:hover,.tool[aria-checked="true"],.tool[aria-expanded="true"]{background:var(--btn)}
   .pop{position:absolute;right:0;bottom:52px;background:var(--bg);border:1px solid var(--line);
     border-radius:12px;padding:12px 14px;width:240px;box-shadow:0 6px 20px rgba(0,0,0,.15);z-index:5}
   .pop label{display:block;font-size:13px;margin-bottom:8px}
   .pop input{width:100%}
-  .pop[hidden]{display:none}
+  .pop[hidden],[hidden]{display:none}
   nav{text-align:center;margin-top:12px;font-size:13px;color:var(--muted)}
   nav a{color:var(--muted)}
   .help{text-align:center;font-size:13px;color:var(--muted);margin:6px auto 0;max-width:720px;line-height:1.5}
@@ -64,7 +82,8 @@
     .counter{font-size:11px;top:8px;left:10px}
     .corner{width:38px;height:38px;top:8px;right:8px}
   }
-  .stage:fullscreen{border-radius:0;display:flex;align-items:center;background:var(--wall-top)}
+  .stage:fullscreen{border-radius:0;display:flex;align-items:center;justify-content:center}
+  .stage:fullscreen .layers{width:min(100vw, calc(100vh * 1000 / 620))}
 </style>
 </head>
 <body>
@@ -74,157 +93,170 @@
     <button class="corner" id="nightBtn" role="switch" aria-checked="false" aria-label="Mode nuit" title="Mode nuit">
       <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
     </button>
+    <div class="layers">
+      <!-- Couche 1 : décor -->
+      <svg id="bg" viewBox="0 0 1000 620" aria-hidden="true">
+        <defs>
+          <linearGradient id="skyG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="sky1"/><stop offset="1" class="sky2"/></linearGradient>
+          <filter id="blur10" x="-30%" y="-80%" width="160%" height="260%"><feGaussianBlur stdDeviation="10"/></filter>
+          <filter id="blur3"><feGaussianBlur stdDeviation="3"/></filter>
+          <radialGradient id="lampG"><stop offset="0" stop-color="#ffb347" stop-opacity=".75"/><stop offset="1" stop-color="#ff9a2e" stop-opacity="0"/></radialGradient>
+          <linearGradient id="coneG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffb347" stop-opacity=".35"/><stop offset="1" stop-color="#ffb347" stop-opacity="0"/></linearGradient>
+          <radialGradient id="beamG" cx="1" cy=".5" r="1"><stop offset="0" stop-color="#fff6c8" stop-opacity=".7"/><stop offset="1" stop-color="#fff6c8" stop-opacity="0"/></radialGradient>
+          <pattern id="fenceP" width="16" height="16" patternUnits="userSpaceOnUse">
+            <path d="M0 0 L16 16 M16 0 L0 16" class="poleS" stroke-width="1.2" opacity=".55"/>
+          </pattern>
+        </defs>
+        <rect width="1000" height="620" fill="url(#skyG)"/>
+        <g id="clouds" filter="url(#blur10)"></g>
 
-    <svg id="scene" viewBox="0 0 1000 620" role="img" aria-label="Une petite voiture ronde, vue de profil, garée dans un garage">
-      <defs>
-        <linearGradient id="wallG" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" style="stop-color:var(--wall-top)"/><stop offset="1" style="stop-color:var(--wall-bot)"/>
-        </linearGradient>
-        <linearGradient id="shade" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stop-color="#fff" stop-opacity=".38"/>
-          <stop offset=".35" stop-color="#fff" stop-opacity=".05"/>
-          <stop offset=".7" stop-color="#000" stop-opacity="0"/>
-          <stop offset="1" stop-color="#000" stop-opacity=".28"/>
-        </linearGradient>
-        <linearGradient id="glassG" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" style="stop-color:var(--glass)"/><stop offset="1" stop-color="#2d4559"/>
-        </linearGradient>
-        <radialGradient id="beamG" cx="1" cy=".5" r="1">
-          <stop offset="0" stop-color="#fff6c8" stop-opacity=".75"/>
-          <stop offset="1" stop-color="#fff6c8" stop-opacity="0"/>
-        </radialGradient>
-        <radialGradient id="glowG">
-          <stop offset="0" stop-color="#fff9d6" stop-opacity=".9"/>
-          <stop offset="1" stop-color="#ffe27a" stop-opacity="0"/>
-        </radialGradient>
-        <radialGradient id="redGlow">
-          <stop offset="0" stop-color="#ff5a4a" stop-opacity=".8"/>
-          <stop offset="1" stop-color="#ff2a1a" stop-opacity="0"/>
-        </radialGradient>
-        <clipPath id="bodyClip" clipPathUnits="userSpaceOnUse"><path id="bodyClipPath"/></clipPath>
-      </defs>
-
-      <!-- Décor -->
-      <rect width="1000" height="620" fill="url(#wallG)"/>
-      <g id="window">
-        <rect x="90" y="40" width="230" height="150" rx="10" style="fill:var(--win-sky)" stroke="#fff" stroke-opacity=".7" stroke-width="10"/>
-        <line x1="205" y1="40" x2="205" y2="190" stroke="#fff" stroke-opacity=".7" stroke-width="8"/>
-        <circle id="moon" cx="270" cy="85" r="22" fill="#fff4c4" opacity="0"/>
-        <circle id="sun" cx="145" cy="90" r="20" fill="#fff6d0" opacity=".9"/>
-      </g>
-      <rect x="0" y="500" width="1000" height="120" style="fill:var(--floor)"/>
-      <rect x="0" y="497" width="1000" height="6" fill="#000" opacity=".06"/>
-      <path d="M60 600 L940 600" style="stroke:var(--floor-line)" stroke-width="10" stroke-dasharray="70 40" opacity=".8"/>
-
-      <path id="beam" d="M196 388 L-40 320 L-40 500 Z" fill="url(#beamG)" opacity="0"/>
-      <ellipse id="shadow" cx="530" cy="532" rx="350" ry="18" fill="#000" opacity=".22"/>
-
-      <!-- Roues (fixes) -->
-      <g id="wheels">
-        <g class="wheel" transform="translate(286 475)">
-          <circle r="57" fill="#232120"/><circle r="51" fill="none" stroke="#3a3734" stroke-width="3"/>
-          <circle r="38" fill="#e2e5e7"/>
-          <g fill="#6b7075"><path id="spoke" d="M-9 -33 L9 -33 L5 -13 L-5 -13 Z"/>
-            <use href="#spoke" transform="rotate(72)"/><use href="#spoke" transform="rotate(144)"/><use href="#spoke" transform="rotate(216)"/><use href="#spoke" transform="rotate(288)"/></g>
-          <circle r="38" fill="none" stroke="#a9aeb2" stroke-width="2.5"/>
-          <circle r="9" fill="#c4c8cb" stroke="#9aa0a5" stroke-width="2"/>
-        </g>
-        <g class="wheel" transform="translate(778 475)">
-          <circle r="57" fill="#232120"/><circle r="51" fill="none" stroke="#3a3734" stroke-width="3"/>
-          <circle r="38" fill="#e2e5e7"/>
-          <g fill="#6b7075"><use href="#spoke"/>
-            <use href="#spoke" transform="rotate(72)"/><use href="#spoke" transform="rotate(144)"/><use href="#spoke" transform="rotate(216)"/><use href="#spoke" transform="rotate(288)"/></g>
-          <circle r="38" fill="none" stroke="#a9aeb2" stroke-width="2.5"/>
-          <circle r="9" fill="#c4c8cb" stroke="#9aa0a5" stroke-width="2"/>
-        </g>
-      </g>
-
-      <!-- Caisse (bouge avec la suspension) -->
-      <g id="body">
-        <path id="bodyPath" class="paint"/>
-        <g clip-path="url(#bodyClip)">
-          <path id="bodyShade" fill="url(#shade)"/>
-          <!-- boucliers noirs -->
-          <path d="M150 404 L236 407 Q244 425 236 446 L150 446 Z" fill="#2e2e2e"/>
-          <path d="M150 446 L230 446 L226 500 L150 500 Z" fill="#000" opacity=".08"/>
-          <path d="M814 396 L900 396 L900 434 L818 434 Q808 415 814 396 Z" fill="#2e2e2e"/>
-          <g id="trail" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round"></g>
-        </g>
-        <!-- baguette de protection latérale -->
-        <path d="M398 425 Q398 419 404 419 L680 416 Q686 416 686 421 Q686 426 680 426 L404 429 Q398 429 398 425 Z" fill="#2e2e2e"/>
-        <!-- vitres avec joints noirs -->
-        <g stroke="#262626" stroke-width="5" stroke-linejoin="round">
-          <path d="M382 356 C408 318 434 282 467 264 L598 260 Q606 261 606 269 L606 350 Z" fill="url(#glassG)"/>
-          <path d="M632 261 L768 263 C790 267 802 292 804 314 L802 336 Q762 344 632 350 Z" fill="url(#glassG)"/>
-        </g>
-        <path d="M398 350 C418 320 438 296 462 282 L500 280 L430 350 Z" fill="#fff" opacity=".18"/>
-        <path d="M470 350 C482 326 500 316 530 314 L548 314 L548 350 Z" fill="#1d2a36" opacity=".3"/>
-        <path d="M265 248 L780 240" stroke="#262626" stroke-width="0"/>
-        <!-- portière -->
-        <path d="M364 360 L366 440 Q368 472 392 474 L624 474 L624 352" fill="none" stroke="#000" stroke-opacity=".3" stroke-width="3"/>
-        <rect x="604" y="368" width="20" height="7" rx="3.5" fill="#000" opacity=".4"/>
-        <!-- rétroviseur -->
-        <path class="paint" d="M346 330 Q362 323 374 332 L374 350 Q358 353 346 346 Z" stroke="#000" stroke-opacity=".25" stroke-width="2"/>
-        <!-- antenne au pied du pare-brise -->
-        <g id="antenna">
-          <path id="antennaRod" fill="none" stroke="#2b2b2b" stroke-width="3" stroke-linecap="round"/>
-          <circle id="antennaTip" r="5" fill="#2b2b2b"/>
-          <rect x="356" y="324" width="14" height="9" rx="4" fill="#2b2b2b"/>
-        </g>
-        <!-- feu arrière -->
-        <circle id="tailGlow" cx="846" cy="380" r="60" fill="url(#redGlow)" opacity="0"/>
-        <path d="M842 342 Q855 354 860 378 L861 400 L847 400 Q843 374 842 342 Z" fill="#d43b2d" stroke="#000" stroke-opacity=".2"/>
-        <!-- clignotant latéral -->
-        <ellipse cx="262" cy="398" rx="6" ry="3.5" fill="#d9d9d9" stroke="#999"/>
-        <!-- sourire (prise d'air du bouclier) -->
-        <path id="smile" d="M184 425 Q198 436 214 430" fill="none" stroke="#bdbdbd" stroke-width="4" stroke-linecap="round"/>
-        <!-- phare « œil » sur le capot -->
-        <circle id="eyeGlow" cx="212" cy="388" r="60" fill="url(#glowG)" opacity="0"/>
-        <ellipse class="paint" cx="214" cy="390" rx="27" ry="21"/>
-        <ellipse cx="214" cy="390" rx="27" ry="21" fill="url(#shade)"/>
-        <g id="eye">
-          <ellipse id="eyeWhite" cx="212" cy="388" rx="19" ry="15" fill="#f8f6ee" stroke="#3b3632" stroke-width="3.5"/>
-          <circle id="pupil" cx="209" cy="389" r="6" fill="#2a2622"/>
-          <circle id="pupilShine" cx="207" cy="386" r="2.2" fill="#fff"/>
-        </g>
-        <path id="eyeHappy" d="M195 392 Q212 374 229 392" fill="none" stroke="#3b3632" stroke-width="5.5" stroke-linecap="round" opacity="0"/>
-        <ellipse id="blush" cx="240" cy="408" rx="11" ry="5" fill="#ff7a8a" opacity="0"/>
-        <path id="hitPath" fill="transparent"/>
-      </g>
-
-      <g id="puffs"></g>
-
-      <!-- Main -->
-      <g id="handG" opacity="0" pointer-events="none">
-        <path id="arm" fill="none" stroke="#a7b0b9" stroke-width="66" stroke-linecap="round"/>
-        <path id="armShade" fill="none" stroke="#000" stroke-opacity=".08" stroke-width="20" stroke-linecap="round"/>
-        <g id="hand">
-          <g fill="#f2cba8" stroke="#d8a47e" stroke-width="2.5">
-            <rect x="-30" y="-78" width="17" height="58" rx="8.5" transform="rotate(-8 -21 -50)"/>
-            <rect x="-11" y="-88" width="17" height="66" rx="8.5" transform="rotate(-3 -2 -55)"/>
-            <rect x="8"   y="-84" width="17" height="62" rx="8.5" transform="rotate(3 16 -53)"/>
-            <rect x="26"  y="-70" width="15" height="50" rx="7.5" transform="rotate(10 33 -45)"/>
-            <rect x="-56" y="-40" width="17" height="50" rx="8.5" transform="rotate(-38 -47 -12)"/>
-            <path d="M-34 -32 Q-36 22 -10 34 L30 34 Q44 10 42 -30 Z"/>
+        <!-- Décor banlieue -->
+        <g id="decor-banlieue">
+          <g id="towers"></g>
+          <path d="M-10 118 Q500 176 1010 104" class="wire"/>
+          <path d="M-10 132 Q500 192 1010 118" class="wire"/>
+          <g transform="translate(632 160)" class="far2"><!-- corbeau sur le fil -->
+            <path d="M-9 0 Q-2 -12 8 -8 L14 -10 L10 -5 Q12 2 4 4 L-2 4 L-12 8 Z" style="fill:#2a2a2c"/>
           </g>
-          <path d="M-10 0 Q4 8 20 2" fill="none" stroke="#d8a47e" stroke-width="2" opacity=".6"/>
+          <rect x="0" y="398" width="1000" height="74" fill="url(#fenceP)"/>
+          <g id="fencePosts"></g>
+          <rect x="0" y="466" width="1000" height="34" class="walk"/>
+          <rect x="0" y="497" width="1000" height="6" class="curb"/>
+          <!-- caddie abandonné -->
+          <g transform="translate(40 418)" class="poleS" stroke-width="3" stroke-linejoin="round">
+            <path d="M0 6 L14 6 L22 40 L68 40 L74 12 L18 12"/>
+            <path d="M26 18 L70 18 M28 26 L68 26 M30 33 L67 33 M36 12 L38 40 M50 12 L50 40 M62 12 L60 40"/>
+            <circle cx="28" cy="50" r="5"/><circle cx="62" cy="50" r="5"/><path d="M22 40 L28 45 M68 40 L62 45"/>
+          </g>
+          <!-- lampadaire -->
+          <g>
+            <rect x="946" y="236" width="8" height="266" class="pole"/>
+            <path d="M950 240 Q950 226 930 226 L906 226" class="poleS" stroke-width="6"/>
+            <path d="M890 222 L924 222 L918 234 L896 234 Z" class="pole"/>
+            <ellipse cx="907" cy="236" rx="10" ry="4" fill="#ffd27a" class="night-only"/>
+            <circle cx="907" cy="250" r="90" fill="url(#lampG)" class="night-only"/>
+            <path d="M896 236 L918 236 L1000 520 L820 520 Z" fill="url(#coneG)" class="night-only"/>
+          </g>
         </g>
-      </g>
-    </svg>
+
+        <!-- Décor campagne -->
+        <g id="decor-campagne" hidden>
+          <path d="M0 440 Q120 412 260 428 Q420 446 560 420 Q720 398 860 424 Q940 436 1000 426 L1000 470 L0 470 Z" class="hill"/>
+          <!-- château d'eau -->
+          <g transform="translate(830 0)">
+            <rect x="-7" y="330" width="14" height="110" class="far"/>
+            <path d="M-38 318 Q-36 300 0 296 Q36 300 38 318 Q30 336 0 338 Q-30 336 -38 318 Z" class="far"/>
+            <rect x="-38" y="314" width="76" height="4" class="far2"/>
+          </g>
+          <!-- pylône -->
+          <g class="poleS" stroke-width="2.2" transform="translate(110 0)">
+            <path d="M-26 460 L-6 210 L6 210 L26 460 M-6 210 L-2 180 L2 180 L6 210"/>
+            <path d="M-36 236 L36 236 M-28 262 L28 262 M-22 300 L22 300"/>
+            <path d="M-22 440 L18 380 L-14 330 L12 290 L-8 250 M22 440 L-18 380 L14 330 L-12 290 L8 250"/>
+          </g>
+          <path d="M74 236 Q560 300 1010 250" class="wire"/>
+          <path d="M146 236 Q600 310 1010 268" class="wire"/>
+          <!-- arbre mort -->
+          <g class="woodS">
+            <path d="M598 470 Q592 400 604 330 Q610 280 596 230" stroke-width="16"/>
+            <path d="M603 336 Q650 300 690 236 M690 236 Q700 214 726 200 M690 236 Q684 210 696 186" stroke-width="8"/>
+            <path d="M600 300 Q560 270 530 214 M530 214 Q520 196 500 190 M530 214 Q532 190 548 172" stroke-width="7"/>
+            <path d="M598 240 Q620 196 612 150 M612 150 Q630 130 640 110 M612 150 Q596 128 600 104" stroke-width="5"/>
+            <path d="M596 232 Q570 200 574 160" stroke-width="4"/>
+          </g>
+          <g style="fill:#2a2a2c">
+            <path transform="translate(716 194)" d="M-9 0 Q-2 -12 8 -8 L14 -10 L10 -5 Q12 2 4 4 L-2 4 L-12 8 Z"/>
+            <path transform="translate(540 172) scale(-1 1)" d="M-9 0 Q-2 -12 8 -8 L14 -10 L10 -5 Q12 2 4 4 L-2 4 L-12 8 Z"/>
+          </g>
+          <!-- champ labouré -->
+          <rect x="0" y="456" width="1000" height="34" class="soil"/>
+          <g id="furrows"></g>
+          <g id="fenceWood"></g>
+          <rect x="0" y="486" width="1000" height="16" class="verge"/>
+          <!-- panneau -->
+          <g transform="translate(918 392)">
+            <rect x="18" y="20" width="6" height="96" class="pole"/>
+            <rect x="-34" y="-6" width="112" height="34" rx="3" fill="#f4f2ea" stroke="#c0392b" stroke-width="4"/>
+            <text x="22" y="10" text-anchor="middle" font-size="10.5" font-weight="700" fill="#222" font-family="Arial,sans-serif">SAINT-RIEN</text>
+            <text x="22" y="22" text-anchor="middle" font-size="9" fill="#222" font-family="Arial,sans-serif">sur-Boue</text>
+          </g>
+        </g>
+
+        <!-- Route commune -->
+        <rect x="0" y="502" width="1000" height="118" class="road"/>
+        <g id="cracks"></g>
+        <path d="M40 596 L960 596" class="lpaint" stroke-width="7" stroke-dasharray="64 46" opacity=".6"/>
+        <ellipse cx="140" cy="582" rx="70" ry="9" fill="url(#skyG)" opacity=".7"/>
+        <ellipse id="shadow" cx="530" cy="532" rx="350" ry="16" fill="#000" opacity=".28" filter="url(#blur3)"/>
+        <path id="beam" d="M196 388 L-40 320 L-40 500 Z" fill="url(#beamG)" class="night-only"/>
+      </svg>
+
+      <!-- Couche 2 : la voiture (texture déformable) -->
+      <canvas id="car" aria-hidden="true"></canvas>
+
+      <!-- Couche 3 : visage, antenne, effets, main -->
+      <svg id="fx" viewBox="0 0 1000 620" role="img" aria-label="Une petite voiture ronde, vue de profil">
+        <defs>
+          <radialGradient id="glowG"><stop offset="0" stop-color="#fff9d6" stop-opacity=".9"/><stop offset="1" stop-color="#ffe27a" stop-opacity="0"/></radialGradient>
+          <radialGradient id="redGlow"><stop offset="0" stop-color="#ff5a4a" stop-opacity=".8"/><stop offset="1" stop-color="#ff2a1a" stop-opacity="0"/></radialGradient>
+        </defs>
+        <g id="bodyFx">
+          <path id="hitPath" fill="none" pointer-events="none"/>
+          <circle id="tailGlow" cx="848" cy="378" r="56" fill="url(#redGlow)" class="night-only"/>
+          <g id="antenna">
+            <path id="antennaRod" fill="none" stroke="#2b2b2b" stroke-width="3" stroke-linecap="round"/>
+            <circle id="antennaTip" r="5" fill="#2b2b2b"/>
+          </g>
+          <g id="face">
+            <circle id="eyeGlow" cx="212" cy="388" r="58" fill="url(#glowG)" class="night-only"/>
+            <path id="smile" fill="none" stroke="#bdbdbd" stroke-width="4" stroke-linecap="round"/>
+            <g id="eye">
+              <ellipse id="eyeWhite" cx="212" cy="388" rx="19" ry="15" fill="#f8f6ee" stroke="#3b3632" stroke-width="3.5"/>
+              <circle id="pupil" cx="209" cy="389" r="6" fill="#2a2622"/>
+              <circle id="pupilShine" cx="207" cy="386" r="2.2" fill="#fff"/>
+            </g>
+            <path id="eyeHappy" d="M195 392 Q212 374 229 392" fill="none" stroke="#3b3632" stroke-width="5.5" stroke-linecap="round" opacity="0"/>
+            <ellipse id="blush" cx="240" cy="408" rx="11" ry="5" fill="#ff7a8a" opacity="0"/>
+          </g>
+        </g>
+        <g id="tumble"></g>
+        <g id="puffs"></g>
+        <g id="rain" class="rain" stroke-width="1.2" stroke-linecap="round"></g>
+        <g id="handG" opacity="0" pointer-events="none">
+          <path id="arm" fill="none" stroke="#a7b0b9" stroke-width="66" stroke-linecap="round"/>
+          <path id="armShade" fill="none" stroke="#000" stroke-opacity=".08" stroke-width="20" stroke-linecap="round"/>
+          <g id="hand">
+            <g fill="#f2cba8" stroke="#d8a47e" stroke-width="2.5">
+              <rect x="-30" y="-78" width="17" height="58" rx="8.5" transform="rotate(-8 -21 -50)"/>
+              <rect x="-11" y="-88" width="17" height="66" rx="8.5" transform="rotate(-3 -2 -55)"/>
+              <rect x="8"   y="-84" width="17" height="62" rx="8.5" transform="rotate(3 16 -53)"/>
+              <rect x="26"  y="-70" width="15" height="50" rx="7.5" transform="rotate(10 33 -45)"/>
+              <rect x="-56" y="-40" width="17" height="50" rx="8.5" transform="rotate(-38 -47 -12)"/>
+              <path d="M-34 -32 Q-36 22 -10 34 L30 34 Q44 10 42 -30 Z"/>
+            </g>
+            <path d="M-10 0 Q4 8 20 2" fill="none" stroke="#d8a47e" stroke-width="2" opacity=".6"/>
+          </g>
+        </g>
+      </svg>
+    </div>
   </section>
 
   <div class="bar">
     <div class="swatches" id="swatches" role="group" aria-label="Choisir la couleur"></div>
     <div class="tools">
+      <button class="tool" id="decorBtn" aria-label="Changer de décor" title="Décor : banlieue / campagne">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V9l4-2v14M9 21V5l6-2v18M15 21v-8l4 2v6"/></svg>
+      </button>
       <button class="tool" id="sizeBtn" aria-expanded="false" aria-controls="sizePop" aria-label="Régler la voiture" title="Réglages">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>
       </button>
       <div class="pop" id="sizePop" hidden>
         <label>Hauteur de caisse <input type="range" id="ride" min="-18" max="18" value="0"></label>
-        <label>Rondeur <input type="range" id="chub" min="0" max="100" value="50"></label>
+        <label>Mollesse de la tôle <input type="range" id="soft" min="0" max="100" value="60"></label>
+        <label id="chubWrap">Rondeur <input type="range" id="chub" min="0" max="100" value="50"></label>
       </div>
       <button class="tool" id="soundBtn" role="switch" aria-checked="false" aria-label="Ronronnement du moteur" title="Son">
-        <svg id="soundIcon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z"/><path id="soundWaves" d="M16 9l5 6M21 9l-5 6"/></svg>
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z"/><path id="soundWaves" d="M16 9l5 6M21 9l-5 6"/></svg>
       </button>
       <button class="tool" id="fsBtn" aria-label="Plein écran" title="Plein écran">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg>
@@ -232,8 +264,8 @@
     </div>
   </div>
 
-  <p class="help" id="help">Caressez le toit, le capot ou les flancs en glissant le doigt ou la souris (bouton enfoncé). Tirez sur l'antenne pour la faire vibrer. Touchez le phare pour un petit coup de klaxon.
-  Clavier : <kbd>Espace</kbd> caresse le toit, <kbd>A</kbd> fait vibrer l'antenne, <kbd>K</kbd> klaxonne.</p>
+  <p class="help" id="help">Caressez la voiture en glissant le doigt ou la souris (bouton enfoncé) : la tôle se déforme et rebondit. Tirez sur l'antenne pour la faire vibrer. Touchez le phare pour klaxonner.
+  Clavier : <kbd>Espace</kbd> caresse, <kbd>A</kbd> antenne, <kbd>K</kbd> klaxon, <kbd>D</kbd> décor.</p>
   <nav>Twingo · <a href="https://pet-the-cat.pages.dev/" rel="noopener">inspiré de Pet the Cat</a> par <a href="https://x.com/zubububu" rel="noopener">@zubububu</a> · fan-projet non officiel, sans lien avec Renault</nav>
   <div class="sr" role="status" aria-live="polite" id="status"></div>
 </main>
@@ -242,37 +274,82 @@
 (() => {
   "use strict";
   const $ = id => document.getElementById(id);
-  const svg = $("scene"), stage = $("stage");
-  const body = $("body");
+  const NS = "http://www.w3.org/2000/svg";
+  const PHOTO = window.CAR_PHOTO || null;   // variante photo (privée) éventuelle
+  const stage = $("stage"), fx = $("fx"), bg = $("bg"), cv = $("car");
+  const store = { get(k){ try { return localStorage.getItem(k); } catch(_) { return null; } },
+                  set(k, v){ try { localStorage.setItem(k, v); } catch(_) {} } };
 
-  /* ---------- Forme de la caisse (paramétrée par la rondeur) ---------- */
-  function bodyD(c){ // c: 0..1 — profil relevé sur une Twingo 1 (3,43 m × 1,42 m)
-    const r = (c - .5);
-    const roof = 240 - r*16;
-    return [
-      `M190 490`,
-      `C182 488 ${179-r*6} 470 ${179-r*6} 455`,
-      `L${180-r*6} 418`,
-      `C${181-r*6} 400 188 ${388-r*4} 204 ${383-r*4}`,
-      `C245 ${372-r*6} 285 ${356-r*8} 312 ${336-r*8}`,
-      `C${360-r*6} ${300-r*10} ${410-r*6} ${roof+30} 465 ${roof+14}`,
-      `C540 ${roof} 690 ${roof-2} 778 ${roof+6}`,
-      `C${805+r*6} ${roof+10} ${822+r*8} ${roof+22} ${832+r*6} 282`,
-      `C${848+r*6} 312 ${856+r*6} 340 ${860+r*4} 370`,
-      `L864 440`,
-      `C864 470 860 488 846 490`,
-      `L842.3 490 A66 66 0 1 0 713.7 490 L350.3 490 A66 66 0 1 0 221.7 490 Z`
-    ].join(" ");
+  /* ================= Forme de la caisse ================= */
+  function bodyD(c){ // profil relevé sur une Twingo 1 (3,43 m × 1,42 m) — c : rondeur 0..1
+    const r = (c - .5), roof = 240 - r*16;
+    return [`M190 490`,`C182 488 ${179-r*6} 470 ${179-r*6} 455`,`L${180-r*6} 418`,
+      `C${181-r*6} 400 188 ${388-r*4} 204 ${383-r*4}`,`C245 ${372-r*6} 285 ${356-r*8} 312 ${336-r*8}`,
+      `C${360-r*6} ${300-r*10} ${410-r*6} ${roof+30} 465 ${roof+14}`,`C540 ${roof} 690 ${roof-2} 778 ${roof+6}`,
+      `C${805+r*6} ${roof+10} ${822+r*8} ${roof+22} ${832+r*6} 282`,`C${848+r*6} 312 ${856+r*6} 340 ${860+r*4} 370`,
+      `L864 440`,`C864 470 860 488 846 490`,
+      `L842.3 490 A66 66 0 1 0 713.7 490 L350.3 490 A66 66 0 1 0 221.7 490 Z`].join(" ");
   }
-  const bodyEls = ["bodyPath","bodyClipPath","bodyShade","hitPath"].map($);
-  function applyShape(c){ const d = bodyD(c); bodyEls.forEach(e => e.setAttribute("d", d)); }
 
-  /* ---------- Couleurs ---------- */
+  function wheelSVG(cx, cy){
+    let s = `<g transform="translate(${cx} ${cy})"><circle r="57" fill="#232120"/><circle r="51" fill="none" stroke="#3a3734" stroke-width="3"/><circle r="38" fill="#e2e5e7"/>`;
+    for (let a = 0; a < 360; a += 72) s += `<path d="M-9 -33 L9 -33 L5 -13 L-5 -13 Z" fill="#6b7075" transform="rotate(${a})"/>`;
+    return s + `<circle r="38" fill="none" stroke="#a9aeb2" stroke-width="2.5"/><circle r="9" fill="#c4c8cb" stroke="#9aa0a5" stroke-width="2"/></g>`;
+  }
+  // Dessin de la voiture (sans visage ni antenne), rendu en texture
+  const REG = {x:160, y:140, w:730, h:405};
+  function carSVG(paint, chub){
+    const d = bodyD(chub);
+    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${REG.x} ${REG.y} ${REG.w} ${REG.h}" width="${REG.w*2}" height="${REG.h*2}">
+<defs>
+ <linearGradient id="sh" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".38"/><stop offset=".35" stop-color="#fff" stop-opacity=".05"/><stop offset=".7" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".28"/></linearGradient>
+ <linearGradient id="gl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9ccbe3"/><stop offset="1" stop-color="#2d4559"/></linearGradient>
+ <clipPath id="cl"><path d="${d}"/></clipPath>
+</defs>
+${wheelSVG(286,475)}${wheelSVG(778,475)}
+<path d="${d}" fill="${paint}"/>
+<g clip-path="url(#cl)">
+ <path d="${d}" fill="url(#sh)"/>
+ <path d="M150 404 L236 407 Q244 425 236 446 L150 446 Z" fill="#2e2e2e"/>
+ <path d="M814 396 L900 396 L900 434 L818 434 Q808 415 814 396 Z" fill="#2e2e2e"/>
+</g>
+<path d="M398 425 Q398 419 404 419 L680 416 Q686 416 686 421 Q686 426 680 426 L404 429 Q398 429 398 425 Z" fill="#2e2e2e"/>
+<g stroke="#262626" stroke-width="5" stroke-linejoin="round">
+ <path d="M382 356 C408 318 434 282 467 264 L598 260 Q606 261 606 269 L606 350 Z" fill="url(#gl)"/>
+ <path d="M632 261 L768 263 C790 267 802 292 804 314 L802 336 Q762 344 632 350 Z" fill="url(#gl)"/>
+</g>
+<path d="M398 350 C418 320 438 296 462 282 L500 280 L430 350 Z" fill="#fff" opacity=".18"/>
+<path d="M470 350 C482 326 500 316 530 314 L548 314 L548 350 Z" fill="#1d2a36" opacity=".3"/>
+<path d="M364 360 L366 440 Q368 472 392 474 L624 474 L624 352" fill="none" stroke="#000" stroke-opacity=".3" stroke-width="3"/>
+<rect x="604" y="368" width="20" height="7" rx="3.5" fill="#000" opacity=".4"/>
+<path d="M346 330 Q362 323 374 332 L374 350 Q358 353 346 346 Z" fill="${paint}" stroke="#000" stroke-opacity=".25" stroke-width="2"/>
+<rect x="356" y="324" width="14" height="9" rx="4" fill="#2b2b2b"/>
+<path d="M842 342 Q855 354 860 378 L861 400 L847 400 Q843 374 842 342 Z" fill="#d43b2d" stroke="#000" stroke-opacity=".2"/>
+<ellipse cx="262" cy="398" rx="6" ry="3.5" fill="#d9d9d9" stroke="#999"/>
+<ellipse cx="214" cy="390" rx="27" ry="21" fill="${paint}"/>
+<ellipse cx="214" cy="390" rx="27" ry="21" fill="url(#sh)"/>
+</svg>`;
+  }
+
+  /* ================= État ================= */
+  const S = {
+    happy:0, squish:0, squishV:0, tilt:0, tiltV:0, ride:0, chub:.5, soft:.6, ty:0, ang:0,
+    hand:{x:520,y:260,visible:false,down:false}, last:null,
+    petting:false, strokeDist:0, count:+(store.get("ptt-count")||0),
+    ant:{dx:0,dy:0,vx:0,vy:0,drag:false},
+    blink:0, nextBlink:2, honk:0, night:false, sound:false, decor:store.get("ptt-decor")||"banlieue",
+    puffs:[], t:0, auto:null, downAt:0, downPos:null
+  };
+  const ANT_BASE = PHOTO ? PHOTO.antBase : {x:363,y:328};
+  const ANT_TIP  = PHOTO ? PHOTO.antTip  : {x:440,y:150};
+  const EYE = {x:212, y:388};
+  $("counter").textContent = "Caresses : " + S.count;
+
+  /* ================= Couleurs ================= */
   const COLORS = [
     ["Vert anis","#c3cf5e"],["Jaune moutarde","#f2b705"],["Vert coriandre","#7fb53a"],["Rouge corail","#e0523f"],
-    ["Bleu outremer","#2f5fb3"],["Turquoise","#1fb3b0"],["Violet","#7b4fa8"],
-    ["Orange","#f07b1d"],["Rose bonbon","#f08bb3"],["Blanc banquise","#f1f1ec"],
-    ["Gris béton","#8d9298"],["Noir","#2a2a2c"]
+    ["Bleu outremer","#2f5fb3"],["Turquoise","#1fb3b0"],["Violet","#7b4fa8"],["Orange","#f07b1d"],
+    ["Rose bonbon","#f08bb3"],["Blanc banquise","#f1f1ec"],["Gris béton","#8d9298"],["Noir","#2a2a2c"]
   ];
   let paint = COLORS[0][1];
   const swWrap = $("swatches");
@@ -282,54 +359,178 @@
     b.setAttribute("aria-label", name); b.setAttribute("aria-pressed", i === 0);
     b.addEventListener("click", () => {
       swWrap.querySelectorAll(".sw").forEach(s => s.setAttribute("aria-pressed","false"));
-      b.setAttribute("aria-pressed","true"); setPaint(col); say(name + " sélectionnée");
+      b.setAttribute("aria-pressed","true"); paint = col; refreshTexture(); say(name + " sélectionnée");
     });
     swWrap.appendChild(b);
   });
-  function setPaint(c){ paint = c; document.querySelectorAll(".paint").forEach(e => e.setAttribute("fill", c)); }
 
-  /* ---------- État ---------- */
-  const S = {
-    happy:0, squish:0, squishV:0, tilt:0, tiltV:0, ride:0, chub:.5,
-    hand:{x:520,y:260,visible:false,down:false},
-    petting:false, strokeDist:0, count:0,
-    ant:{dx:0,dy:0,vx:0,vy:0,drag:false},
-    blink:0, nextBlink:2, honk:0, night:false, sound:false,
-    trail:[], puffs:[], t:0, auto:null, downAt:0, downPos:null
-  };
-  const ANT_BASE = {x:363,y:326}, ANT_TIP = {x:440,y:150};
-
-  /* ---------- Coordonnées ---------- */
-  const pt = svg.createSVGPoint();
-  function toSvg(e){
-    pt.x = e.clientX; pt.y = e.clientY;
-    const p = pt.matrixTransform(svg.getScreenCTM().inverse());
-    return {x:p.x, y:p.y};
+  /* ================= WebGL : grille élastique ================= */
+  const NX = 56, NY = 34;
+  let gl = null, prog, posBuf, uvBuf, idxBuf, tex, nIdx, ctx2d = null, texImg = null;
+  const M = {};
+  function setupMesh(r){
+    const n = (NX+1)*(NY+1);
+    Object.assign(M, {x:r.x, y:r.y, w:r.w, h:r.h, p0:new Float32Array(n*2), d:new Float32Array(n*2),
+      v:new Float32Array(n*2), pos:new Float32Array(n*2), uv:new Float32Array(n*2)});
+    for (let j = 0; j <= NY; j++) for (let i = 0; i <= NX; i++){
+      const k = j*(NX+1)+i;
+      M.p0[2*k] = r.x + r.w*i/NX; M.p0[2*k+1] = r.y + r.h*j/NY;
+      M.uv[2*k] = i/NX; M.uv[2*k+1] = j/NY;
+    }
+    const idx = new Uint16Array(NX*NY*6); let q = 0;
+    for (let j = 0; j < NY; j++) for (let i = 0; i < NX; i++){
+      const a = j*(NX+1)+i, b = a+1, c = a+NX+1, d = c+1;
+      idx[q++]=a; idx[q++]=b; idx[q++]=c; idx[q++]=b; idx[q++]=d; idx[q++]=c;
+    }
+    nIdx = idx.length;
+    if (gl){
+      gl.bindBuffer(gl.ARRAY_BUFFER, uvBuf); gl.bufferData(gl.ARRAY_BUFFER, M.uv, gl.STATIC_DRAW);
+      gl.bindBuffer(gl.ARRAY_BUFFER, posBuf); gl.bufferData(gl.ARRAY_BUFFER, M.pos, gl.DYNAMIC_DRAW);
+      gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, idxBuf); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, idx, gl.STATIC_DRAW);
+    }
   }
-  function toBody(p){ // inverse de la transformation de caisse
-    const m = body.getCTM(), s = svg.getCTM();
-    const q = svg.createSVGPoint(); q.x = p.x; q.y = p.y;
-    return q.matrixTransform(s).matrixTransform(m.inverse());
+  function initGL(){
+    try { gl = cv.getContext("webgl", {premultipliedAlpha:true, alpha:true, antialias:true}); } catch(_) { gl = null; }
+    if (!gl){ ctx2d = cv.getContext("2d"); return; }
+    const vs = `attribute vec2 a_pos; attribute vec2 a_uv; uniform vec2 u_piv; uniform float u_ang; uniform float u_ty; varying vec2 v_uv;
+      void main(){ vec2 p = a_pos - u_piv; float c = cos(u_ang), s = sin(u_ang);
+        p = vec2(c*p.x - s*p.y, s*p.x + c*p.y) + u_piv + vec2(0.0, u_ty);
+        gl_Position = vec4(p.x/500.0 - 1.0, 1.0 - p.y/310.0, 0.0, 1.0); v_uv = a_uv; }`;
+    const fs = `precision mediump float; uniform sampler2D u_t; uniform vec3 u_tint; varying vec2 v_uv;
+      void main(){ vec4 c = texture2D(u_t, v_uv); gl_FragColor = vec4(c.rgb*u_tint, c.a); }`;
+    const sh = (t, src) => { const s = gl.createShader(t); gl.shaderSource(s, src); gl.compileShader(s); return s; };
+    prog = gl.createProgram();
+    gl.attachShader(prog, sh(gl.VERTEX_SHADER, vs)); gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, fs));
+    gl.linkProgram(prog);
+    if (!gl.getProgramParameter(prog, gl.LINK_STATUS)){ gl = null; ctx2d = cv.getContext("2d"); return; }
+    gl.useProgram(prog);
+    posBuf = gl.createBuffer(); uvBuf = gl.createBuffer(); idxBuf = gl.createBuffer();
+    tex = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, tex);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+    gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true);
+    gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+  }
+  function uploadTexture(source){
+    texImg = source;
+    if (gl){ gl.bindTexture(gl.TEXTURE_2D, tex); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, source); }
+  }
+  function resize(){
+    const r = cv.getBoundingClientRect(), dpr = Math.min(2, window.devicePixelRatio || 1);
+    const w = Math.max(1, Math.round(r.width*dpr)), h = Math.max(1, Math.round(r.height*dpr));
+    if (cv.width !== w || cv.height !== h){ cv.width = w; cv.height = h; }
+  }
+  function drawCar(){
+    resize();
+    for (let k = 0; k < M.pos.length; k++) M.pos[k] = M.p0[k] + M.d[k];
+    const night = S.night;
+    if (gl){
+      gl.viewport(0, 0, cv.width, cv.height);
+      gl.clearColor(0,0,0,0); gl.clear(gl.COLOR_BUFFER_BIT);
+      if (!texImg) return;
+      gl.useProgram(prog);
+      gl.bindBuffer(gl.ARRAY_BUFFER, posBuf); gl.bufferData(gl.ARRAY_BUFFER, M.pos, gl.DYNAMIC_DRAW);
+      const lp = gl.getAttribLocation(prog, "a_pos"); gl.enableVertexAttribArray(lp); gl.vertexAttribPointer(lp, 2, gl.FLOAT, false, 0, 0);
+      gl.bindBuffer(gl.ARRAY_BUFFER, uvBuf);
+      const lu = gl.getAttribLocation(prog, "a_uv"); gl.enableVertexAttribArray(lu); gl.vertexAttribPointer(lu, 2, gl.FLOAT, false, 0, 0);
+      gl.uniform2f(gl.getUniformLocation(prog, "u_piv"), 530, 490);
+      gl.uniform1f(gl.getUniformLocation(prog, "u_ang"), S.ang * Math.PI/180);
+      gl.uniform1f(gl.getUniformLocation(prog, "u_ty"), S.ty);
+      gl.uniform3f(gl.getUniformLocation(prog, "u_tint"), night?.58:1, night?.62:1, night?.82:1);
+      gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, idxBuf);
+      gl.drawElements(gl.TRIANGLES, nIdx, gl.UNSIGNED_SHORT, 0);
+    } else if (ctx2d && texImg){ // repli sans WebGL : pas de déformation
+      const sc = cv.width/1000;
+      ctx2d.setTransform(1,0,0,1,0,0); ctx2d.clearRect(0,0,cv.width,cv.height);
+      ctx2d.setTransform(sc,0,0,sc,0,0); ctx2d.translate(530, 490 + S.ty); ctx2d.rotate(S.ang*Math.PI/180); ctx2d.translate(-530,-490);
+      ctx2d.filter = night ? "brightness(.65)" : "none";
+      ctx2d.drawImage(texImg, M.x, M.y, M.w, M.h);
+    }
+  }
+  function sampleD(x, y){
+    const fi = Math.max(0, Math.min(NX-1.0001, (x - M.x)/M.w*NX)), fj = Math.max(0, Math.min(NY-1.0001, (y - M.y)/M.h*NY));
+    const i = fi|0, j = fj|0, u = fi-i, v = fj-j, W = NX+1;
+    const g = (ii, jj, c) => M.d[2*(jj*W+ii)+c];
+    const f = c => (g(i,j,c)*(1-u) + g(i+1,j,c)*u)*(1-v) + (g(i,j+1,c)*(1-u) + g(i+1,j+1,c)*u)*v;
+    return {x:f(0), y:f(1)};
+  }
+  function physics(dt){
+    const K = 230 - S.soft*120, C = 13 - S.soft*5, n = M.d.length;
+    const press = S.hand.down && S.petting;
+    let hl = press ? toLocal(S.hand) : null;
+    const PR = 64, pstr = 2000 + S.soft*3200;
+    for (let k = 0; k < n; k += 2){
+      let ax = -K*M.d[k] - C*M.v[k], ay = -K*M.d[k+1] - C*M.v[k+1];
+      if (hl){
+        const dx = M.p0[k] + M.d[k] - hl.x, dy = M.p0[k+1] + M.d[k+1] - (hl.y + 18);
+        const r2 = dx*dx + dy*dy;
+        if (r2 < 9*PR*PR){
+          const w = Math.exp(-r2/(2*PR*PR)), r = Math.sqrt(r2) + 1;
+          ax += dx/r * w * pstr * .45; ay += (w * pstr + dy/r * w * pstr * .3);
+        }
+      }
+      M.v[k] += ax*dt; M.v[k+1] += ay*dt;
+      M.d[k] += M.v[k]*dt; M.d[k+1] += M.v[k+1]*dt;
+      const L = Math.hypot(M.d[k], M.d[k+1]), mx = 50 + S.soft*80;
+      if (L > mx){ M.d[k] *= mx/L; M.d[k+1] *= mx/L; }
+    }
+  }
+  function dragMesh(hl, ddx, ddy){
+    const R = 74 + S.soft*36, n = M.d.length, g = .5 + S.soft*.7;
+    for (let k = 0; k < n; k += 2){
+      const dx = M.p0[k] + M.d[k] - hl.x, dy = M.p0[k+1] + M.d[k+1] - hl.y, r2 = dx*dx + dy*dy;
+      if (r2 > 9*R*R) continue;
+      const w = Math.exp(-r2/(2*R*R));
+      M.d[k] += ddx*w*g; M.d[k+1] += ddy*w*g;
+      M.v[k] += ddx*w*9*g; M.v[k+1] += ddy*w*9*g;
+    }
+  }
+
+  /* ================= Texture ================= */
+  let texToken = 0;
+  function refreshTexture(){
+    const tok = ++texToken;
+    if (PHOTO){
+      PHOTO.recolor(paint).then(src => { if (tok === texToken) uploadTexture(src); });
+      return;
+    }
+    const svg = carSVG(paint, S.chub);
+    const url = URL.createObjectURL(new Blob([svg], {type:"image/svg+xml"}));
+    const img = new Image();
+    img.onload = () => {
+      if (tok !== texToken){ URL.revokeObjectURL(url); return; }
+      const c = document.createElement("canvas"); c.width = REG.w*2; c.height = REG.h*2;
+      c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+      URL.revokeObjectURL(url); uploadTexture(c);
+    };
+    img.src = url;
+  }
+
+  /* ================= Coordonnées ================= */
+  const pt = fx.createSVGPoint();
+  function toSvg(e){ pt.x = e.clientX; pt.y = e.clientY; const p = pt.matrixTransform(fx.getScreenCTM().inverse()); return {x:p.x, y:p.y}; }
+  function toLocal(p){ // inverse de la transformation de caisse
+    const a = -S.ang*Math.PI/180, x = p.x - 530, y = p.y - S.ty - 490;
+    return {x: Math.cos(a)*x - Math.sin(a)*y + 530, y: Math.sin(a)*x + Math.cos(a)*y + 490};
   }
   const hit = $("hitPath");
   function onBody(p){
-    const q = toBody(p);
+    const q = toLocal(p);
     try { return hit.isPointInFill(new DOMPoint(q.x, q.y)); }
     catch(_) { return q.x > 182 && q.x < 862 && q.y > 240 && q.y < 490; }
   }
-  function nearEye(p){ const q = toBody(p); return Math.hypot(q.x-212, q.y-388) < 30; }
-  function nearTip(p){
-    const q = toBody(p);
-    return Math.hypot(q.x-(ANT_TIP.x+S.ant.dx), q.y-(ANT_TIP.y+S.ant.dy)) < 40;
-  }
+  const nearEye = p => { const q = toLocal(p); return Math.hypot(q.x-EYE.x, q.y-EYE.y) < 30; };
+  const nearTip = p => { const q = toLocal(p); return Math.hypot(q.x-(ANT_TIP.x+S.ant.dx), q.y-(ANT_TIP.y+S.ant.dy)) < 40; };
 
-  /* ---------- Pointeur ---------- */
+  /* ================= Pointeur ================= */
   stage.addEventListener("pointerdown", e => {
     if (e.target.closest("button")) return;
     const p = toSvg(e); audioInit();
-    S.hand.x = p.x; S.hand.y = p.y; S.hand.visible = true; S.hand.down = true;
+    S.hand.x = p.x; S.hand.y = p.y; S.hand.visible = true; S.hand.down = true; S.last = p;
     S.downAt = performance.now(); S.downPos = p; S.strokeDist = 0;
-    stage.setPointerCapture(e.pointerId);
+    try { stage.setPointerCapture(e.pointerId); } catch(_) {}
     if (nearTip(p)) { S.ant.drag = true; return; }
     S.petting = onBody(p);
   });
@@ -338,21 +539,14 @@
     const dx = p.x - S.hand.x, dy = p.y - S.hand.y;
     S.hand.x = p.x; S.hand.y = p.y; S.hand.visible = true;
     if (S.ant.drag){
-      const q = toBody(p);
-      let ox = q.x - ANT_TIP.x, oy = q.y - ANT_TIP.y;
-      const L = Math.hypot(ox, oy), max = 120;
-      if (L > max){ ox *= max/L; oy *= max/L; }
-      S.ant.dx = ox; S.ant.dy = oy; S.ant.vx = S.ant.vy = 0;
-      return;
+      const q = toLocal(p);
+      let ox = q.x - ANT_TIP.x, oy = q.y - ANT_TIP.y; const L = Math.hypot(ox, oy);
+      if (L > 120){ ox *= 120/L; oy *= 120/L; }
+      S.ant.dx = ox; S.ant.dy = oy; S.ant.vx = S.ant.vy = 0; return;
     }
     if (S.hand.down){
-      const was = S.petting;
-      S.petting = onBody(p);
-      if (S.petting){
-        const d = Math.hypot(dx, dy);
-        S.strokeDist += d;
-        stroke(p, d);
-      } else if (was) endStroke();
+      const was = S.petting; S.petting = onBody(p);
+      if (S.petting) stroke(p, dx, dy); else if (was) endStroke();
     }
   });
   function up(e){
@@ -368,49 +562,114 @@
   stage.addEventListener("pointercancel", up);
   stage.addEventListener("pointerleave", e => { if (e.pointerType === "mouse" && !S.hand.down) S.hand.visible = false; });
 
-  function stroke(p, d){
+  function stroke(p, dx, dy){
+    const d = Math.hypot(dx, dy);
+    S.strokeDist += d;
     S.happy = Math.min(1, S.happy + d * 0.0016);
-    const q = toBody(p);
-    S.trail.push({x:q.x, y:q.y, t:S.t});
+    const a = -S.ang*Math.PI/180;
+    dragMesh(toLocal(p), Math.cos(a)*dx - Math.sin(a)*dy, Math.sin(a)*dx + Math.cos(a)*dy);
     if (Math.random() < d * 0.004 * (0.3 + S.happy)) spawnHeart(p.x, p.y - 40);
   }
   function endStroke(){
     if (S.petting && S.strokeDist > 120){
-      S.count++; $("counter").textContent = "Caresses : " + S.count;
+      S.count++; $("counter").textContent = "Caresses : " + S.count; store.set("ptt-count", S.count);
       if (S.count % 10 === 0) say(S.count + " caresses ! La Twingo est aux anges.");
     }
     S.petting = false; S.strokeDist = 0;
   }
 
-  /* ---------- Clavier ---------- */
+  /* ================= Clavier ================= */
   stage.addEventListener("keydown", e => {
-    if (e.code === "Space"){ e.preventDefault(); autoPet(); }
-    else if (e.key === "a" || e.key === "A"){ flick(); }
+    if (e.code === "Space"){ e.preventDefault(); audioInit(); S.auto = {t:0}; S.hand.visible = true; }
+    else if (e.key === "a" || e.key === "A"){ S.ant.vx = (Math.random()<.5?-1:1)*900; S.ant.vy = -300; say("Boïoïoïng"); }
     else if (e.key === "k" || e.key === "K"){ honk(); }
+    else if (e.key === "d" || e.key === "D"){ toggleDecor(); }
   });
-  function autoPet(){ audioInit(); S.auto = {t:0}; S.hand.visible = true; }
-  function flick(){ S.ant.vx = (Math.random()<.5?-1:1) * 900; S.ant.vy = -300; say("Boïoïoïng"); }
 
-  /* ---------- Effets ---------- */
+  /* ================= Effets ================= */
   const puffsG = $("puffs");
   function spawnPuff(){
-    const m = body.getCTM(), s = svg.getCTM().inverse();
-    const q = svg.createSVGPoint(); q.x = 852; q.y = 492;
-    const p = q.matrixTransform(m).matrixTransform(s);
-    const el = document.createElementNS("http://www.w3.org/2000/svg","circle");
-    el.setAttribute("fill", S.night ? "#8d95b5" : "#ffffff");
-    puffsG.appendChild(el);
-    S.puffs.push({el, x:p.x, y:p.y, vx:60+Math.random()*50, vy:-20-Math.random()*25, r:6, life:0, max:1.4+Math.random()*.6, heart:false});
+    const a = S.ang*Math.PI/180, x = 852-530, y = 492-490;
+    const el = document.createElementNS(NS, "circle");
+    el.setAttribute("fill", S.night ? "#8d95b5" : "#e8e8e6"); puffsG.appendChild(el);
+    S.puffs.push({el, x: Math.cos(a)*x - Math.sin(a)*y + 530, y: Math.sin(a)*x + Math.cos(a)*y + 490 + S.ty,
+      vx:60+Math.random()*50, vy:-20-Math.random()*25, r:6, life:0, max:1.4+Math.random()*.6, heart:false});
   }
   function spawnHeart(x, y){
-    const el = document.createElementNS("http://www.w3.org/2000/svg","path");
-    el.setAttribute("d","M0 6 C-10 -4 -18 4 -10 12 L0 20 L10 12 C18 4 10 -4 0 6 Z");
-    el.setAttribute("fill", "#ff6b81");
+    const el = document.createElementNS(NS, "path");
+    el.setAttribute("d","M0 6 C-10 -4 -18 4 -10 12 L0 20 L10 12 C18 4 10 -4 0 6 Z"); el.setAttribute("fill", "#ff6b81");
     puffsG.appendChild(el);
     S.puffs.push({el, x, y, vx:(Math.random()-.5)*40, vy:-70-Math.random()*40, r:1, life:0, max:1.2, heart:true});
   }
 
-  /* ---------- Audio : ronron moteur + klaxon ---------- */
+  /* ================= Décors ================= */
+  let seed = 7; const rnd = () => (seed = (seed*16807) % 2147483647) / 2147483647;
+  function el(tag, attrs, parent){ const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); parent.appendChild(e); return e; }
+  (function buildDecor(){
+    // nuages
+    const cl = $("clouds");
+    for (let i = 0; i < 7; i++) el("ellipse", {cx: rnd()*1100-50, cy: 40+rnd()*150, rx: 120+rnd()*160, ry: 26+rnd()*30, class:"cloud", opacity:.9}, cl);
+    // barres et tours HLM
+    const tw = $("towers");
+    [[18,250,120,220],[156,168,92,302],[262,318,150,152],[600,300,250,170],[872,262,120,208]].forEach(([x,y,w,h], n) => {
+      el("rect", {x, y, width:w, height:h, class: n%2 ? "far2" : "far"}, tw);
+      el("rect", {x:x-3, y:y-6, width:w+6, height:8, class:"far2"}, tw);
+      for (let yy = y+14; yy < y+h-14; yy += 22) for (let xx = x+10; xx < x+w-12; xx += 18)
+        el("rect", {x:xx, y:yy, width:9, height:11, class: "win" + (rnd() < .22 ? " lit" : "")}, tw);
+      if (n === 1) el("path", {d:`M${x+20} ${y-6} L${x+20} ${y-30} M${x+14} ${y-24} L${x+26} ${y-24}`, class:"poleS", "stroke-width":2}, tw);
+    });
+    // grillage : poteaux
+    const fp = $("fencePosts");
+    for (let x = 30; x < 1000; x += 120) el("rect", {x, y:394, width:5, height:76, class:"pole"}, fp);
+    el("path", {d:"M0 398 L1000 398", class:"poleS", "stroke-width":3}, fp);
+    // champ labouré
+    const fu = $("furrows");
+    for (let i = -10; i < 32; i++) el("path", {d:`M${500 + i*16} 456 L${500 + i*60} 490`, class:"furrow"}, fu);
+    const fw = $("fenceWood");
+    for (let x = 20; x < 1000; x += 78){ const lean = (rnd()-.5)*8;
+      el("path", {d:`M${x} 500 L${x+lean} 452`, class:"woodS", "stroke-width":6}, fw); }
+    el("path", {d:"M0 464 Q250 470 500 462 T1000 466", class:"wire"}, fw);
+    el("path", {d:"M0 478 Q250 484 500 476 T1000 480", class:"wire"}, fw);
+    // fissures, herbes folles
+    const cr = $("cracks");
+    for (let i = 0; i < 9; i++){
+      let x = rnd()*1000, y = 510 + rnd()*100, d = `M${x.toFixed(0)} ${y.toFixed(0)}`;
+      for (let s = 0; s < 4; s++){ x += 10 + rnd()*30; y += (rnd()-.5)*16; d += ` L${x.toFixed(0)} ${y.toFixed(0)}`; }
+      el("path", {d, class:"crack", opacity:.7}, cr);
+    }
+    for (let i = 0; i < 16; i++){
+      const x = rnd()*1000, y = 500 + (rnd() < .6 ? 0 : 40 + rnd()*70);
+      el("path", {d:`M${x} ${y} q-4 -12 -8 -16 M${x} ${y} q1 -14 3 -20 M${x} ${y} q5 -10 10 -12`, class:"weed"}, cr);
+    }
+  })();
+  function applyDecor(){
+    document.documentElement.dataset.decor = S.decor;
+    $("decor-banlieue").toggleAttribute("hidden", S.decor !== "banlieue");
+    $("decor-campagne").toggleAttribute("hidden", S.decor !== "campagne");
+  }
+  function toggleDecor(){
+    S.decor = S.decor === "banlieue" ? "campagne" : "banlieue"; store.set("ptt-decor", S.decor);
+    applyDecor(); say(S.decor === "banlieue" ? "Décor : banlieue grise" : "Décor : campagne morte");
+  }
+  applyDecor();
+  // bruine
+  const rainG = $("rain"), drops = [];
+  for (let i = 0; i < 70; i++){ const l = el("line", {opacity:.35}, rainG); drops.push({l, x:rnd()*1000, y:rnd()*620, v:380+rnd()*200}); }
+  // objet qui passe (sac plastique / boule de paille)
+  const tumbleG = $("tumble"); let tumble = null, nextTumble = 6;
+  function spawnTumble(){
+    tumbleG.innerHTML = "";
+    const g = el("g", {}, tumbleG);
+    if (S.decor === "banlieue"){
+      el("path", {d:"M-16 6 Q-20 -14 -6 -16 L-8 -24 L-2 -16 L4 -16 L8 -24 L8 -15 Q20 -12 16 6 Q0 14 -16 6 Z", fill:"#f1f1ee", stroke:"#bdbdb8", "stroke-width":1.5, opacity:.92}, g);
+    } else {
+      for (let k = 0; k < 9; k++) el("path", {d:`M${(rnd()-.5)*26} ${(rnd()-.5)*26} q${(rnd()-.5)*30} ${(rnd()-.5)*30} ${(rnd()-.5)*30} ${(rnd()-.5)*30}`, stroke:"#a48c5c", "stroke-width":2, fill:"none"}, g);
+      el("circle", {r:15, fill:"none", stroke:"#8a744a", "stroke-width":2, "stroke-dasharray":"4 5"}, g);
+    }
+    tumble = {g, x:-50, y:0, t:0, vx: 120 + rnd()*80, base: S.decor === "banlieue" ? 470 : 560};
+  }
+
+  /* ================= Audio ================= */
   let AC = null, master = null;
   function audioInit(){
     if (AC || !S.sound) return;
@@ -430,9 +689,13 @@
     S.osc = o1; S.osc2 = o2;
   }
   function honk(){
-    S.honk = .5; say("Pouet pouet !");
-    S.happy = Math.min(1, S.happy + .1);
-    if (!S.sound){ return; }
+    S.honk = .5; say("Pouet pouet !"); S.happy = Math.min(1, S.happy + .1);
+    // la tôle sursaute autour du phare
+    for (let k = 0; k < M.v.length; k += 2){
+      const dx = M.p0[k]-EYE.x, dy = M.p0[k+1]-EYE.y, w = Math.exp(-(dx*dx+dy*dy)/(2*90*90));
+      M.v[k] -= w*260; M.v[k+1] -= w*120;
+    }
+    if (!S.sound) return;
     audioInit(); if (!AC) return;
     const now = AC.currentTime;
     [0, .22].forEach(off => {
@@ -445,7 +708,7 @@
     });
   }
 
-  /* ---------- Contrôles ---------- */
+  /* ================= Contrôles ================= */
   const status = $("status");
   function say(t){ status.textContent = t; }
   $("nightBtn").addEventListener("click", () => {
@@ -454,6 +717,7 @@
     $("nightBtn").setAttribute("aria-checked", S.night);
     say(S.night ? "Mode nuit : phares allumés" : "Mode jour");
   });
+  $("decorBtn").addEventListener("click", toggleDecor);
   $("soundBtn").addEventListener("click", () => {
     S.sound = !S.sound;
     $("soundBtn").setAttribute("aria-checked", S.sound);
@@ -470,101 +734,92 @@
     if (!e.target.closest(".tools")){ $("sizePop").hidden = true; $("sizeBtn").setAttribute("aria-expanded","false"); }
   });
   $("ride").addEventListener("input", e => S.ride = -(+e.target.value));
-  $("chub").addEventListener("input", e => { S.chub = e.target.value/100; applyShape(S.chub); });
+  $("soft").addEventListener("input", e => S.soft = e.target.value/100);
+  let chubTimer = 0;
+  $("chub").addEventListener("input", e => {
+    S.chub = e.target.value/100; hit.setAttribute("d", bodyD(S.chub));
+    clearTimeout(chubTimer); chubTimer = setTimeout(refreshTexture, 40);
+  });
+  if (PHOTO) $("chubWrap").hidden = true;
   $("fsBtn").addEventListener("click", () => {
     if (document.fullscreenElement) document.exitFullscreen();
     else if (stage.requestFullscreen) stage.requestFullscreen().catch(()=>{});
   });
 
-  /* ---------- Boucle ---------- */
+  /* ================= Boucle ================= */
   const handG = $("handG"), hand = $("hand"), arm = $("arm"), armShade = $("armShade");
-  const trailG = $("trail");
+  const bodyFx = $("bodyFx"), face = $("face"), antennaG = $("antenna");
   let last = performance.now(), puffTimer = 0;
 
   function frame(now){
-    const dt = Math.min(.05, (now - last)/1000); last = now; S.t += dt;
+    const dt = Math.min(.033, (now - last)/1000); last = now; S.t += dt;
 
-    // Caresse automatique (clavier)
-    if (S.auto){
+    if (S.auto){ // caresse au clavier
       S.auto.t += dt; const k = S.auto.t / 1.1;
       if (k >= 1){ S.auto = null; S.hand.down = false; endStroke(); }
       else {
         const x = 490 + k*270, y = 262 - Math.sin(k*Math.PI)*10 + (1-k)*8;
-        const d = Math.hypot(x - S.hand.x, y - S.hand.y);
-        S.hand.x = x; S.hand.y = y; S.hand.down = true; S.petting = true; S.strokeDist += d;
-        stroke({x, y}, d);
+        const dx = x - S.hand.x, dy = y - S.hand.y;
+        S.hand.x = x; S.hand.y = y; S.hand.down = true; S.petting = true;
+        if (k > .02) stroke({x, y}, dx, dy);
       }
     }
 
-    // Bonheur
     S.happy = Math.max(0, S.happy - dt * (S.petting && S.hand.down ? 0.02 : 0.09));
 
-    // Suspension (ressort)
+    // suspension
     const pressing = S.hand.down && S.petting;
-    const tS = pressing ? 9 : 0;
-    const tT = pressing ? (S.hand.x - 520) / 340 * 2.2 : 0;
+    const tS = pressing ? 9 : 0, tT = pressing ? (S.hand.x - 520) / 340 * 2.2 : 0;
     S.squishV += ((tS - S.squish) * 140 - S.squishV * 11) * dt; S.squish += S.squishV * dt;
     S.tiltV += ((tT - S.tilt) * 120 - S.tiltV * 9) * dt; S.tilt += S.tiltV * dt;
     const purr = S.happy;
     const jitter = purr * 1.1 * Math.sin(S.t * 2 * Math.PI * 14) + purr * .5 * Math.sin(S.t * 2 * Math.PI * 23);
-    const breathe = Math.sin(S.t * 1.6) * .8;
-    body.setAttribute("transform", `translate(0 ${(S.ride + S.squish + jitter + breathe).toFixed(2)}) rotate(${S.tilt.toFixed(3)} 530 490)`);
+    S.ty = S.ride + S.squish + jitter + Math.sin(S.t * 1.6) * .8;
+    S.ang = S.tilt;
+    const T = `translate(0 ${S.ty.toFixed(2)}) rotate(${S.ang.toFixed(3)} 530 490)`;
+    bodyFx.setAttribute("transform", T);
+    $("beam").setAttribute("transform", T);
     $("shadow").setAttribute("rx", (350 + S.squish * 2).toFixed(1));
-    $("shadow").setAttribute("opacity", (.22 + S.squish*.006 - S.ride*.003).toFixed(3));
 
-    // Antenne
+    // tôle élastique
+    physics(dt);
+    drawCar();
+
+    // visage collé à la tôle
+    const fd = sampleD(EYE.x, EYE.y);
+    face.setAttribute("transform", `translate(${fd.x.toFixed(2)} ${fd.y.toFixed(2)})`);
+    const hb = toLocal(S.hand);
+    let px = hb.x - EYE.x - fd.x, py = hb.y - EYE.y - fd.y; const pl = Math.hypot(px, py) || 1;
+    const pm = Math.min(7, pl * .05); px = px/pl*pm; py = py/pl*pm*.7;
+    if (!S.hand.visible){ px = -3; py = 1; }
+    $("pupil").setAttribute("cx", (EYE.x+px).toFixed(1)); $("pupil").setAttribute("cy", (EYE.y+1+py).toFixed(1));
+    $("pupilShine").setAttribute("cx", (EYE.x-2+px).toFixed(1)); $("pupilShine").setAttribute("cy", (EYE.y-2+py).toFixed(1));
+    S.nextBlink -= dt;
+    if (S.nextBlink <= 0){ S.blink = .16; S.nextBlink = 2.5 + Math.random()*4; }
+    if (S.blink > 0) S.blink -= dt;
+    const happyEyes = S.happy > .45 || S.honk > 0, sy = S.blink > 0 ? .08 : 1;
+    $("eye").setAttribute("transform", `translate(0 ${EYE.y*(1-sy)}) scale(1 ${sy})`);
+    $("eye").setAttribute("opacity", happyEyes ? 0 : 1);
+    $("eyeHappy").setAttribute("opacity", happyEyes ? 1 : 0);
+    $("blush").setAttribute("opacity", (Math.max(0, S.happy - .3) * .9).toFixed(2));
+    $("smile").setAttribute("d", `M184 425 Q198 ${(436 + S.happy*6).toFixed(1)} 214 430`);
+    if (S.honk > 0) S.honk -= dt;
+    $("eyeWhite").setAttribute("fill", S.night ? "#fff7c9" : "#f8f6ee");
+
+    // antenne (sa base suit la tôle)
     const A = S.ant;
     if (!A.drag){
       A.vx += (-A.dx * 160 - A.vx * 4) * dt; A.vy += (-A.dy * 160 - A.vy * 4) * dt;
       A.dx += A.vx * dt; A.dy += A.vy * dt;
     }
-    const tip = {x: ANT_TIP.x + A.dx, y: ANT_TIP.y + A.dy};
-    const cx = (ANT_BASE.x + ANT_TIP.x)/2 + A.dx*.35, cy = (ANT_BASE.y + ANT_TIP.y)/2 + A.dy*.35;
-    $("antennaRod").setAttribute("d", `M${ANT_BASE.x} ${ANT_BASE.y} Q${cx.toFixed(1)} ${cy.toFixed(1)} ${tip.x.toFixed(1)} ${tip.y.toFixed(1)}`);
+    const bd = sampleD(ANT_BASE.x, ANT_BASE.y);
+    const bx = ANT_BASE.x + bd.x, by = ANT_BASE.y + bd.y;
+    const tip = {x: ANT_TIP.x + A.dx + bd.x*.6, y: ANT_TIP.y + A.dy + bd.y*.6};
+    const cx = (bx + tip.x)/2 + A.dx*.35, cy = (by + tip.y)/2 + A.dy*.35;
+    $("antennaRod").setAttribute("d", `M${bx.toFixed(1)} ${by.toFixed(1)} Q${cx.toFixed(1)} ${cy.toFixed(1)} ${tip.x.toFixed(1)} ${tip.y.toFixed(1)}`);
     $("antennaTip").setAttribute("cx", tip.x.toFixed(1)); $("antennaTip").setAttribute("cy", tip.y.toFixed(1));
 
-    // Œil : pupille qui suit la main, clignement, yeux plissés de bonheur
-    const hb = toBody(S.hand);
-    let px = hb.x - 212, py = hb.y - 388; const pl = Math.hypot(px, py) || 1;
-    const pm = Math.min(7, pl * .05); px = px/pl*pm; py = py/pl*pm*.7;
-    if (!S.hand.visible){ px = -4; py = 1; }
-    $("pupil").setAttribute("cx", (212+px).toFixed(1)); $("pupil").setAttribute("cy", (389+py).toFixed(1));
-    $("pupilShine").setAttribute("cx", (210+px).toFixed(1)); $("pupilShine").setAttribute("cy", (386+py).toFixed(1));
-    S.nextBlink -= dt;
-    if (S.nextBlink <= 0){ S.blink = .16; S.nextBlink = 2.5 + Math.random()*4; }
-    if (S.blink > 0) S.blink -= dt;
-    const happyEyes = S.happy > .45 || S.honk > 0;
-    const sy = S.blink > 0 ? .08 : 1;
-    $("eye").setAttribute("transform", `translate(0 ${388*(1-sy)}) scale(1 ${sy})`);
-    $("eye").setAttribute("opacity", happyEyes ? 0 : 1);
-    $("eyeHappy").setAttribute("opacity", happyEyes ? 1 : 0);
-    $("blush").setAttribute("opacity", (Math.max(0, S.happy - .3) * .9).toFixed(2));
-    const smileDepth = 436 + S.happy * 6;
-    $("smile").setAttribute("d", `M184 425 Q198 ${smileDepth.toFixed(1)} 214 430`);
-    if (S.honk > 0) S.honk -= dt;
-
-    // Nuit : phares
-    const glow = S.night ? .85 + Math.sin(S.t*3)*.05 : 0;
-    $("eyeGlow").setAttribute("opacity", glow);
-    $("tailGlow").setAttribute("opacity", S.night ? .8 : 0);
-    $("beam").setAttribute("opacity", S.night ? .9 : 0);
-    $("eyeWhite").setAttribute("fill", S.night ? "#fff7c9" : "#f8f6ee");
-    $("moon").setAttribute("opacity", S.night ? 1 : 0);
-    $("sun").setAttribute("opacity", S.night ? 0 : .9);
-    $("beam").setAttribute("transform", body.getAttribute("transform"));
-
-    // Traînée brillante sur la carrosserie
-    S.trail = S.trail.filter(p => S.t - p.t < .7);
-    trailG.innerHTML = "";
-    for (let i = 1; i < S.trail.length; i++){
-      const a = S.trail[i-1], b = S.trail[i], age = S.t - b.t;
-      const l = document.createElementNS("http://www.w3.org/2000/svg","line");
-      l.setAttribute("x1", a.x); l.setAttribute("y1", a.y); l.setAttribute("x2", b.x); l.setAttribute("y2", b.y);
-      l.setAttribute("stroke-width", 34); l.setAttribute("stroke-opacity", (.32 * (1 - age/.7)).toFixed(3));
-      trailG.appendChild(l);
-    }
-
-    // Pot d'échappement
+    // pot d'échappement, cœurs
     puffTimer -= dt;
     if (puffTimer <= 0){ spawnPuff(); puffTimer = 1.3 - S.happy * 1.05 + Math.random()*.3; }
     S.puffs = S.puffs.filter(p => {
@@ -578,33 +833,54 @@
       } else {
         p.vx *= (1 - dt*.8);
         p.el.setAttribute("cx", p.x.toFixed(1)); p.el.setAttribute("cy", p.y.toFixed(1));
-        p.el.setAttribute("r", (p.r + k*22).toFixed(1));
-        p.el.setAttribute("opacity", (.55*(1-k)).toFixed(2));
+        p.el.setAttribute("r", (p.r + k*22).toFixed(1)); p.el.setAttribute("opacity", (.55*(1-k)).toFixed(2));
       }
       return true;
     });
 
-    // Main
-    handG.setAttribute("opacity", S.hand.visible ? 1 : 0);
-    const hx = S.hand.x, hy = S.hand.y + 40;
-    const press = S.hand.down ? .94 : 1;
-    hand.setAttribute("transform", `translate(${hx.toFixed(1)} ${hy.toFixed(1)}) rotate(-14) scale(${press})`);
-    const ax = hx + 160, ay = 720;
-    arm.setAttribute("d", `M${(hx+12).toFixed(1)} ${(hy+40).toFixed(1)} L${ax.toFixed(1)} ${ay}`);
-    armShade.setAttribute("d", `M${(hx+30).toFixed(1)} ${(hy+50).toFixed(1)} L${(ax+20).toFixed(1)} ${ay}`);
+    // ambiance : nuages, bruine, objet qui passe
+    $("clouds").setAttribute("transform", `translate(${((S.t*6) % 1100 - 50).toFixed(1)} 0)`);
+    for (const d of drops){
+      d.y += d.v*dt; d.x -= d.v*.12*dt;
+      if (d.y > 620){ d.y = -10; d.x = Math.random()*1060; }
+      d.l.setAttribute("x1", d.x.toFixed(1)); d.l.setAttribute("y1", d.y.toFixed(1));
+      d.l.setAttribute("x2", (d.x+1.8).toFixed(1)); d.l.setAttribute("y2", (d.y-14).toFixed(1));
+    }
+    nextTumble -= dt;
+    if (!tumble && nextTumble <= 0) spawnTumble();
+    if (tumble){
+      tumble.t += dt; tumble.x += tumble.vx*dt;
+      const hop = Math.abs(Math.sin(tumble.t*3.2)) * 26;
+      tumble.g.setAttribute("transform", `translate(${tumble.x.toFixed(1)} ${(tumble.base - hop).toFixed(1)}) rotate(${(tumble.t*160).toFixed(0)})`);
+      if (tumble.x > 1060){ tumbleG.innerHTML = ""; tumble = null; nextTumble = 12 + Math.random()*10; }
+    }
 
-    // Son
+    // main
+    handG.setAttribute("opacity", S.hand.visible ? 1 : 0);
+    const hx = S.hand.x, hy = S.hand.y + 40, press = S.hand.down ? .94 : 1;
+    hand.setAttribute("transform", `translate(${hx.toFixed(1)} ${hy.toFixed(1)}) rotate(-14) scale(${press})`);
+    const ax = hx + 160;
+    arm.setAttribute("d", `M${(hx+12).toFixed(1)} ${(hy+40).toFixed(1)} L${ax.toFixed(1)} 720`);
+    armShade.setAttribute("d", `M${(hx+30).toFixed(1)} ${(hy+50).toFixed(1)} L${(ax+20).toFixed(1)} 720`);
+
+    // son
     if (AC && master){
-      const target = S.sound ? (.05 + S.happy * .22) : 0;
-      master.gain.setTargetAtTime(target, AC.currentTime, .15);
+      master.gain.setTargetAtTime(S.sound ? (.05 + S.happy * .22) : 0, AC.currentTime, .15);
       S.osc.frequency.setTargetAtTime(28 + S.happy*6, AC.currentTime, .3);
       S.osc2.frequency.setTargetAtTime(56 + S.happy*12, AC.currentTime, .3);
     }
-
     requestAnimationFrame(frame);
   }
 
-  applyShape(.5); setPaint(paint);
+  hit.setAttribute("d", bodyD(.5));
+  initGL();
+  setupMesh(PHOTO ? PHOTO.rect : REG);
+  if (PHOTO && PHOTO.shadow){
+    $("shadow").setAttribute("opacity", 0);
+    const im = el("image", {href:PHOTO.shadow, x:PHOTO.rect.x, y:PHOTO.rect.y, width:PHOTO.rect.w, height:PHOTO.rect.h}, bg);
+    bg.insertBefore(im, $("shadow"));
+  }
+  refreshTexture();
   requestAnimationFrame(frame);
 })();
 </script>

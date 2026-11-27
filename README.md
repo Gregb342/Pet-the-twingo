@@ -11,8 +11,10 @@ Clone affectueux de [Pet the Cat](https://pet-the-cat.pages.dev/) par [@zubububu
 - Ronronnement moteur au ralenti (bouton son), qui s'emballe quand elle est contente.
 - Antenne à tirer et à faire vibrer, comme une queue de chat.
 - Coup de klaxon « pouet pouet » en touchant le phare.
-- 11 couleurs, mode nuit (phares et feux allumés), hauteur de caisse et rondeur réglables, plein écran.
-- Clavier : `Espace` caresse, `A` antenne, `K` klaxon.
+- Tôle élastique (WebGL) : la carrosserie se déforme sous la main et rebondit, mollesse réglable.
+- Deux décors bien déprimants : banlieue grise (barres HLM, caddie abandonné, sac plastique au vent) et campagne morte (Saint-Rien-sur-Boue, arbre mort, château d'eau), sous la bruine.
+- 12 couleurs, mode nuit (phares, feux, lampadaire), hauteur de caisse et rondeur réglables, plein écran.
+- Clavier : `Espace` caresse, `A` antenne, `K` klaxon, `D` décor.
 
 Un seul fichier `index.html`, sans dépendance, sans tracking. Tout est dessiné en SVG et le son est généré via Web Audio.
 
