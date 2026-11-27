@@ -296,39 +296,61 @@
     for (let a = 0; a < 360; a += 72) s += `<path d="M-9 -33 L9 -33 L5 -13 L-5 -13 Z" fill="#6b7075" transform="rotate(${a})"/>`;
     return s + `<circle r="38" fill="none" stroke="#a9aeb2" stroke-width="2.5"/><circle r="9" fill="#c4c8cb" stroke="#9aa0a5" stroke-width="2"/></g>`;
   }
-  // Dessin de la voiture (sans visage ni antenne), rendu en texture
+  // Dessin de la voiture (sans visage ni antenne), directement en Canvas 2D pour servir de texture
   const REG = {x:160, y:140, w:730, h:405};
-  function carSVG(paint, chub){
-    const d = bodyD(chub);
-    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${REG.x} ${REG.y} ${REG.w} ${REG.h}" width="${REG.w*2}" height="${REG.h*2}">
-<defs>
- <linearGradient id="sh" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".38"/><stop offset=".35" stop-color="#fff" stop-opacity=".05"/><stop offset=".7" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".28"/></linearGradient>
- <linearGradient id="gl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9ccbe3"/><stop offset="1" stop-color="#2d4559"/></linearGradient>
- <clipPath id="cl"><path d="${d}"/></clipPath>
-</defs>
-${wheelSVG(286,475)}${wheelSVG(778,475)}
-<path d="${d}" fill="${paint}"/>
-<g clip-path="url(#cl)">
- <path d="${d}" fill="url(#sh)"/>
- <path d="M150 404 L236 407 Q244 425 236 446 L150 446 Z" fill="#2e2e2e"/>
- <path d="M814 396 L900 396 L900 434 L818 434 Q808 415 814 396 Z" fill="#2e2e2e"/>
-</g>
-<path d="M398 425 Q398 419 404 419 L680 416 Q686 416 686 421 Q686 426 680 426 L404 429 Q398 429 398 425 Z" fill="#2e2e2e"/>
-<g stroke="#262626" stroke-width="5" stroke-linejoin="round">
- <path d="M382 356 C408 318 434 282 467 264 L598 260 Q606 261 606 269 L606 350 Z" fill="url(#gl)"/>
- <path d="M632 261 L768 263 C790 267 802 292 804 314 L802 336 Q762 344 632 350 Z" fill="url(#gl)"/>
-</g>
-<path d="M398 350 C418 320 438 296 462 282 L500 280 L430 350 Z" fill="#fff" opacity=".18"/>
-<path d="M470 350 C482 326 500 316 530 314 L548 314 L548 350 Z" fill="#1d2a36" opacity=".3"/>
-<path d="M364 360 L366 440 Q368 472 392 474 L624 474 L624 352" fill="none" stroke="#000" stroke-opacity=".3" stroke-width="3"/>
-<rect x="604" y="368" width="20" height="7" rx="3.5" fill="#000" opacity=".4"/>
-<path d="M346 330 Q362 323 374 332 L374 350 Q358 353 346 346 Z" fill="${paint}" stroke="#000" stroke-opacity=".25" stroke-width="2"/>
-<rect x="356" y="324" width="14" height="9" rx="4" fill="#2b2b2b"/>
-<path d="M842 342 Q855 354 860 378 L861 400 L847 400 Q843 374 842 342 Z" fill="#d43b2d" stroke="#000" stroke-opacity=".2"/>
-<ellipse cx="262" cy="398" rx="6" ry="3.5" fill="#d9d9d9" stroke="#999"/>
-<ellipse cx="214" cy="390" rx="27" ry="21" fill="${paint}"/>
-<ellipse cx="214" cy="390" rx="27" ry="21" fill="url(#sh)"/>
-</svg>`;
+  function paintCar(x, paint, chub){
+    const P = d => new Path2D(d), body = P(bodyD(chub));
+    x.setTransform(2, 0, 0, 2, -REG.x*2, -REG.y*2);
+    x.clearRect(REG.x, REG.y, REG.w, REG.h);
+    const shade = (y0, y1) => { const g = x.createLinearGradient(0, y0, 0, y1);
+      g.addColorStop(0, "rgba(255,255,255,.38)"); g.addColorStop(.35, "rgba(255,255,255,.05)");
+      g.addColorStop(.7, "rgba(0,0,0,0)"); g.addColorStop(1, "rgba(0,0,0,.28)"); return g; };
+    const glass = (x0, y0, x1, y1) => { const g = x.createLinearGradient(x0, y0, x1, y1);
+      g.addColorStop(0, "#9ccbe3"); g.addColorStop(1, "#2d4559"); return g; };
+    // roues
+    for (const cx of [286, 778]){
+      x.save(); x.translate(cx, 475);
+      x.fillStyle = "#232120"; x.beginPath(); x.arc(0, 0, 57, 0, 7); x.fill();
+      x.strokeStyle = "#3a3734"; x.lineWidth = 3; x.beginPath(); x.arc(0, 0, 51, 0, 7); x.stroke();
+      x.fillStyle = "#e2e5e7"; x.beginPath(); x.arc(0, 0, 38, 0, 7); x.fill();
+      x.fillStyle = "#6b7075";
+      for (let k = 0; k < 5; k++){ x.save(); x.rotate(k*Math.PI*2/5); x.fill(P("M-9 -33 L9 -33 L5 -13 L-5 -13 Z")); x.restore(); }
+      x.strokeStyle = "#a9aeb2"; x.lineWidth = 2.5; x.beginPath(); x.arc(0, 0, 38, 0, 7); x.stroke();
+      x.fillStyle = "#c4c8cb"; x.strokeStyle = "#9aa0a5"; x.lineWidth = 2; x.beginPath(); x.arc(0, 0, 9, 0, 7); x.fill(); x.stroke();
+      x.restore();
+    }
+    // caisse
+    x.fillStyle = paint; x.fill(body);
+    x.save(); x.clip(body);
+    x.fillStyle = shade(232, 490); x.fill(body);
+    x.fillStyle = "#2e2e2e";
+    x.fill(P("M150 404 L236 407 Q244 425 236 446 L150 446 Z"));
+    x.fill(P("M814 396 L900 396 L900 434 L818 434 Q808 415 814 396 Z"));
+    x.restore();
+    x.fillStyle = "#2e2e2e";
+    x.fill(P("M398 425 Q398 419 404 419 L680 416 Q686 416 686 421 Q686 426 680 426 L404 429 Q398 429 398 425 Z"));
+    // vitres
+    x.lineWidth = 5; x.lineJoin = "round"; x.strokeStyle = "#262626";
+    const w1 = P("M382 356 C408 318 434 282 467 264 L598 260 Q606 261 606 269 L606 350 Z");
+    const w2 = P("M632 261 L768 263 C790 267 802 292 804 314 L802 336 Q762 344 632 350 Z");
+    x.fillStyle = glass(382, 260, 606, 356); x.fill(w1); x.stroke(w1);
+    x.fillStyle = glass(632, 261, 804, 350); x.fill(w2); x.stroke(w2);
+    x.fillStyle = "rgba(255,255,255,.18)"; x.fill(P("M398 350 C418 320 438 296 462 282 L500 280 L430 350 Z"));
+    x.fillStyle = "rgba(29,42,54,.3)"; x.fill(P("M470 350 C482 326 500 316 530 314 L548 314 L548 350 Z"));
+    // portière, poignée, rétro
+    x.strokeStyle = "rgba(0,0,0,.3)"; x.lineWidth = 3; x.stroke(P("M364 360 L366 440 Q368 472 392 474 L624 474 L624 352"));
+    x.fillStyle = "rgba(0,0,0,.4)"; x.fill(P("M607 368 L621 368 Q624 368 624 371.5 Q624 375 621 375 L607 375 Q604 375 604 371.5 Q604 368 607 368 Z"));
+    const mir = P("M346 330 Q362 323 374 332 L374 350 Q358 353 346 346 Z");
+    x.fillStyle = paint; x.fill(mir); x.strokeStyle = "rgba(0,0,0,.25)"; x.lineWidth = 2; x.stroke(mir);
+    x.fillStyle = "#2b2b2b"; x.fill(P("M360 324 L366 324 Q370 324 370 328 L370 329 Q370 333 366 333 L360 333 Q356 333 356 329 L356 328 Q356 324 360 324 Z"));
+    // feux
+    const tl = P("M842 342 Q855 354 860 378 L861 400 L847 400 Q843 374 842 342 Z");
+    x.fillStyle = "#d43b2d"; x.fill(tl); x.strokeStyle = "rgba(0,0,0,.2)"; x.lineWidth = 1; x.stroke(tl);
+    x.fillStyle = "#d9d9d9"; x.strokeStyle = "#999"; x.beginPath(); x.ellipse(262, 398, 6, 3.5, 0, 0, 7); x.fill(); x.stroke();
+    // bosse du phare
+    x.beginPath(); x.ellipse(214, 390, 27, 21, 0, 0, 7); x.fillStyle = paint; x.fill();
+    x.fillStyle = shade(369, 411); x.fill();
+    x.setTransform(1, 0, 0, 1, 0, 0);
   }
 
   /* ================= État ================= */
@@ -496,16 +518,9 @@ ${wheelSVG(286,475)}${wheelSVG(778,475)}
       PHOTO.recolor(paint).then(src => { if (tok === texToken) uploadTexture(src); });
       return;
     }
-    const svg = carSVG(paint, S.chub);
-    const url = URL.createObjectURL(new Blob([svg], {type:"image/svg+xml"}));
-    const img = new Image();
-    img.onload = () => {
-      if (tok !== texToken){ URL.revokeObjectURL(url); return; }
-      const c = document.createElement("canvas"); c.width = REG.w*2; c.height = REG.h*2;
-      c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
-      URL.revokeObjectURL(url); uploadTexture(c);
-    };
-    img.src = url;
+    const c = document.createElement("canvas"); c.width = REG.w*2; c.height = REG.h*2;
+    paintCar(c.getContext("2d"), paint, S.chub);
+    uploadTexture(c);
   }
 
   /* ================= Coordonnées ================= */
